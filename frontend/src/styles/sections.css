@@ -3767,6 +3767,10 @@
   background-color: var(--bg);
 }
 
+.cap-tech__card .seo-card__list {
+  margin-top: 0;
+}
+
 .cap-tech__head {
   display: flex;
   flex-direction: column;
