@@ -1,0 +1,208 @@
+import { useCallback, useEffect, useState } from 'react';
+import { BrandStatement } from './components/BrandStatement';
+import { ContactCTA } from './components/ContactCTA';
+import { Footer } from './components/Footer';
+import { Founder } from './components/Founder';
+import { Hero } from './components/Hero';
+import { Industries } from './components/Industries';
+import { Navbar } from './components/Navbar';
+import { PageTransition } from './components/PageTransition';
+import { Process } from './components/Process';
+import { SelectedWork } from './components/SelectedWork';
+import { Services } from './components/Services';
+import { WhyArjuna } from './components/WhyArjuna';
+import { PAGE_META, type ServiceItem } from './data/brand';
+import { useRouter } from './hooks/useRouter';
+import { useScrollState } from './hooks/useScrollState';
+import { AboutPage } from './pages/AboutPage';
+import { AiAutomationPage } from './pages/AiAutomationPage';
+import { ApplicationDevelopmentPage } from './pages/ApplicationDevelopmentPage';
+import { BrandingPage } from './pages/BrandingPage';
+import { ContactPage } from './pages/ContactPage';
+import { SeoPage } from './pages/SeoPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { WebDevelopmentPage } from './pages/WebDevelopmentPage';
+
+const HOME_SECTION_IDS = ['home', 'about', 'services', 'work', 'contact'];
+
+export function App() {
+  const { route, navigate } = useRouter();
+  const { isScrolled, activeId: scrollActiveId } = useScrollState(HOME_SECTION_IDS);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
+
+  const activeId =
+    route === '/about'
+      ? 'about'
+      : route === '/contact'
+        ? 'contact'
+        : route === '/services' ||
+            route === '/services/web-development' ||
+            route === '/services/application-development' ||
+            route === '/services/ai-business-automation' ||
+            route === '/services/seo' ||
+            route === '/services/graphic-design-branding'
+          ? 'services'
+          : scrollActiveId;
+
+  useEffect(() => {
+    const meta =
+      route === '/about'
+        ? PAGE_META.about
+        : route === '/services'
+          ? PAGE_META.services
+          : route === '/services/web-development'
+            ? PAGE_META.webDevelopment
+            : route === '/services/application-development'
+              ? PAGE_META.applicationDevelopment
+              : route === '/services/ai-business-automation'
+                ? PAGE_META.aiAutomation
+                : route === '/services/seo'
+                  ? PAGE_META.seo
+                  : route === '/services/graphic-design-branding'
+                    ? PAGE_META.branding
+                    : route === '/contact'
+                      ? PAGE_META.contact
+                      : PAGE_META.home;
+
+    document.title = meta.title;
+
+    const descTag = document.querySelector('meta[name="description"]');
+    if (descTag) {
+      descTag.setAttribute('content', meta.description);
+    }
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute('content', meta.title);
+    }
+
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) {
+      ogDesc.setAttribute('content', meta.description);
+    }
+
+    const configuredOrigin = import.meta.env.VITE_SITE_URL?.replace(/\/+$/, '');
+    if (configuredOrigin) {
+      let canonical = document.querySelector('link[rel="canonical"]');
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonical);
+      }
+      canonical.setAttribute('href', `${configuredOrigin}${route}`);
+    }
+  }, [route]);
+
+  const handleToggleMenu = useCallback(() => {
+    setIsMenuOpen((prev) => !prev);
+  }, []);
+
+  const handleCloseMenu = useCallback(() => {
+    setIsMenuOpen(false);
+  }, []);
+
+  const handleSelectService = useCallback((service: ServiceItem) => {
+    setSelectedService(service);
+  }, []);
+
+  const handleClearService = useCallback(() => {
+    setSelectedService(null);
+  }, []);
+
+  return (
+    <>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
+      <Navbar
+        isScrolled={isScrolled}
+        activeId={activeId}
+        isMenuOpen={isMenuOpen}
+        onToggleMenu={handleToggleMenu}
+        onCloseMenu={handleCloseMenu}
+        onNavigate={navigate}
+      />
+
+      <main id="main-content">
+        <PageTransition key={route}>
+          {route === '/about' ? (
+            <AboutPage
+              selectedService={selectedService}
+              onSelectService={handleSelectService}
+              onClearService={handleClearService}
+              onNavigate={navigate}
+            />
+          ) : route === '/services' ? (
+            <ServicesPage
+              selectedService={selectedService}
+              onSelectService={handleSelectService}
+              onClearService={handleClearService}
+              onNavigate={navigate}
+            />
+          ) : route === '/services/web-development' ? (
+            <WebDevelopmentPage
+              selectedService={selectedService}
+              onSelectService={handleSelectService}
+              onClearService={handleClearService}
+              onNavigate={navigate}
+            />
+          ) : route === '/services/application-development' ? (
+            <ApplicationDevelopmentPage
+              selectedService={selectedService}
+              onSelectService={handleSelectService}
+              onClearService={handleClearService}
+              onNavigate={navigate}
+            />
+          ) : route === '/services/ai-business-automation' ? (
+            <AiAutomationPage
+              selectedService={selectedService}
+              onSelectService={handleSelectService}
+              onClearService={handleClearService}
+              onNavigate={navigate}
+            />
+          ) : route === '/services/seo' ? (
+            <SeoPage
+              selectedService={selectedService}
+              onSelectService={handleSelectService}
+              onClearService={handleClearService}
+              onNavigate={navigate}
+            />
+          ) : route === '/services/graphic-design-branding' ? (
+            <BrandingPage
+              selectedService={selectedService}
+              onSelectService={handleSelectService}
+              onClearService={handleClearService}
+              onNavigate={navigate}
+            />
+          ) : route === '/contact' ? (
+            <ContactPage onNavigate={navigate} />
+          ) : (
+            <>
+              <Hero />
+              <BrandStatement />
+              <Services
+                onSelectService={handleSelectService}
+                onNavigate={navigate}
+              />
+              <SelectedWork />
+              <WhyArjuna />
+              <Industries />
+              <Process />
+              <Founder />
+              <ContactCTA
+                selectedService={selectedService}
+                onClearService={handleClearService}
+              />
+            </>
+          )}
+        </PageTransition>
+      </main>
+
+      <Footer onNavigate={navigate} />
+    </>
+  );
+}
+
+export default App;

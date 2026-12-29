@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: arjuna-00am-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: CONTACT_TO_EMAIL
+        value: arjuna00am@gmail.com
+      - key: CONTACT_FROM_EMAIL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false

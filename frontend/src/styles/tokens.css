@@ -1,0 +1,59 @@
+:root {
+  /* Palette — ARJUNA 00AM Editorial White-First System */
+  --bg: #ffffff;
+  --surface: #f7f7f5;
+  --ink: #171717;
+  --muted-ink: #737373;
+  --soft-ink: #525252;
+  --border: #eaeaea;
+  --border-strong: #d4d4d0;
+  --accent: #315efb;
+  --accent-hover: #2149d6;
+  --accent-soft: rgba(49, 94, 251, 0.06);
+
+  /* Contrasting Dark Band */
+  --dark-bg: #171717;
+  --dark-ink: #ffffff;
+  --dark-muted: rgba(255, 255, 255, 0.68);
+  --dark-soft: rgba(255, 255, 255, 0.44);
+  --dark-border: rgba(255, 255, 255, 0.14);
+
+  /* Typography */
+  --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* 8px Spacing System */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 56px;
+  --space-8: 64px;
+  --space-9: 72px;
+  --space-10: 80px;
+  --space-12: 96px;
+  --space-14: 112px;
+  --space-16: 128px;
+  --space-20: 160px;
+
+  /* Layout */
+  --container-max: 1440px;
+  --page-px: clamp(20px, 4.4vw, 64px);
+  --nav-height: 104px;
+  --section-py: clamp(72px, 9.5vw, 136px);
+
+  /* Restrained Radii */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 220ms;
+  --duration-base: 420ms;
+  --duration-slow: 820ms;
+  --duration-draw: 1350ms;
+}
