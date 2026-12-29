@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 export type AppRoute =
   | '/'
   | '/about'
+  | '/capabilities'
   | '/services'
   | '/services/web-development'
   | '/services/application-development'
@@ -14,6 +15,7 @@ export type AppRoute =
 function normalizePath(pathname: string): AppRoute {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
   if (cleaned === '/about') return '/about';
+  if (cleaned === '/capabilities') return '/capabilities';
   if (cleaned === '/services') return '/services';
   if (cleaned === '/services/web-development') return '/services/web-development';
   if (cleaned === '/services/application-development') {

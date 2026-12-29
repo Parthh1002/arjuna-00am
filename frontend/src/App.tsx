@@ -18,6 +18,7 @@ import { AboutPage } from './pages/AboutPage';
 import { AiAutomationPage } from './pages/AiAutomationPage';
 import { ApplicationDevelopmentPage } from './pages/ApplicationDevelopmentPage';
 import { BrandingPage } from './pages/BrandingPage';
+import { CapabilitiesPage } from './pages/CapabilitiesPage';
 import { ContactPage } from './pages/ContactPage';
 import { SeoPage } from './pages/SeoPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -36,34 +37,38 @@ export function App() {
       ? 'about'
       : route === '/contact'
         ? 'contact'
-        : route === '/services' ||
-            route === '/services/web-development' ||
-            route === '/services/application-development' ||
-            route === '/services/ai-business-automation' ||
-            route === '/services/seo' ||
-            route === '/services/graphic-design-branding'
-          ? 'services'
-          : scrollActiveId;
+        : route === '/capabilities'
+          ? 'work'
+          : route === '/services' ||
+              route === '/services/web-development' ||
+              route === '/services/application-development' ||
+              route === '/services/ai-business-automation' ||
+              route === '/services/seo' ||
+              route === '/services/graphic-design-branding'
+            ? 'services'
+            : scrollActiveId;
 
   useEffect(() => {
     const meta =
       route === '/about'
         ? PAGE_META.about
-        : route === '/services'
-          ? PAGE_META.services
-          : route === '/services/web-development'
-            ? PAGE_META.webDevelopment
-            : route === '/services/application-development'
-              ? PAGE_META.applicationDevelopment
-              : route === '/services/ai-business-automation'
-                ? PAGE_META.aiAutomation
-                : route === '/services/seo'
-                  ? PAGE_META.seo
-                  : route === '/services/graphic-design-branding'
-                    ? PAGE_META.branding
-                    : route === '/contact'
-                      ? PAGE_META.contact
-                      : PAGE_META.home;
+        : route === '/capabilities'
+          ? PAGE_META.capabilities
+          : route === '/services'
+            ? PAGE_META.services
+            : route === '/services/web-development'
+              ? PAGE_META.webDevelopment
+              : route === '/services/application-development'
+                ? PAGE_META.applicationDevelopment
+                : route === '/services/ai-business-automation'
+                  ? PAGE_META.aiAutomation
+                  : route === '/services/seo'
+                    ? PAGE_META.seo
+                    : route === '/services/graphic-design-branding'
+                      ? PAGE_META.branding
+                      : route === '/contact'
+                        ? PAGE_META.contact
+                        : PAGE_META.home;
 
     document.title = meta.title;
 
@@ -134,6 +139,8 @@ export function App() {
               onClearService={handleClearService}
               onNavigate={navigate}
             />
+          ) : route === '/capabilities' ? (
+            <CapabilitiesPage onNavigate={navigate} />
           ) : route === '/services' ? (
             <ServicesPage
               selectedService={selectedService}

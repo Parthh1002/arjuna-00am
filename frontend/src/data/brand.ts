@@ -309,6 +309,11 @@ export const PAGE_META = {
     description:
       'Start a conversation with ARJUNA 00AM about websites, applications, AI & business automation, SEO, or graphic design & branding via WhatsApp or email.',
   },
+  capabilities: {
+    title: 'Capabilities & Creative Approach | ARJUNA 00AM',
+    description:
+      'Explore ARJUNA 00AM’s capabilities across business websites, web and mobile applications, AI-powered solutions, UI/UX, SEO, and brand identity—plus our transparent project approach.',
+  },
 } as const;
 
 export const LIVE_SERVICE_ROUTES: ReadonlySet<string> = new Set([

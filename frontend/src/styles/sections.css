@@ -3738,6 +3738,69 @@
 }
 
 /* ==========================================================================
+   20. CAPABILITIES & CREATIVE APPROACH PAGE (EXTENDING LOCKED DESIGN SYSTEM)
+   ========================================================================== */
+.cap-tile__id {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cap-tech {
+  padding-block: var(--section-py);
+  background-color: var(--bg);
+}
+
+.cap-tech__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background-color: var(--border);
+  border: 1px solid var(--border);
+}
+
+.cap-tech__card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(24px, 2.8vw, 34px);
+  background-color: var(--bg);
+}
+
+.cap-tech__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cap-tech__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.cap-industry-cell:last-child {
+  grid-column: span 2;
+}
+
+.cap-engagement {
+  padding-block: var(--section-py);
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.cap-engagement__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background-color: var(--border);
+  border: 1px solid var(--border);
+}
+
+/* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1140px) {
@@ -3775,7 +3838,9 @@
   }
 
   .app-features__grid,
-  .contact-services__grid {
+  .contact-services__grid,
+  .cap-tech__grid,
+  .cap-engagement__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -4058,11 +4123,14 @@
   }
 
   .app-features__grid,
-  .contact-services__grid {
+  .contact-services__grid,
+  .cap-tech__grid,
+  .cap-engagement__grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .contact-tile:last-child {
+  .contact-tile:last-child,
+  .cap-industry-cell:last-child {
     grid-column: auto;
   }
 
