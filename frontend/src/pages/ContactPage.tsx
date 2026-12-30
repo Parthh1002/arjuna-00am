@@ -113,7 +113,6 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     }
   };
 
-  const channels = useInView<HTMLElement>({ threshold: 0.14 });
   const formSection = useInView<HTMLElement>({ threshold: 0.08 });
   const nextSteps = useInView<HTMLElement>({ threshold: 0.14 });
   const services = useInView<HTMLElement>({ threshold: 0.1 });
@@ -306,120 +305,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
         </div>
       </section>
 
-      {/* 2. Contact Information Cards */}
-      <section
-        ref={channels.ref}
-        className="contact-channels"
-        aria-label="Direct contact channels"
-      >
-        <div className="container">
-          <div className="flip-grid flip-grid--2">
-            <SpotlightCard
-              tilt={2}
-              className={`reveal${channels.isInView ? ' is-visible' : ''}`}
-            >
-              <div className="contact-card">
-                <div className="contact-card__top">
-                  <span className="contact-card__channel">WhatsApp</span>
-                  <a
-                    href={BRAND.whatsappBaseUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-card__arrow"
-                    aria-label="Open WhatsApp chat"
-                  >
-                    <ArrowUpRight />
-                  </a>
-                </div>
-
-                <div className="contact-card__icon-row">
-                  <svg viewBox="0 0 28 28" fill="none" className="contact-card__icon" aria-hidden="true">
-                    <path
-                      d="M5 23L6.8 17.6C5.6 15.8 5 13.7 5.3 11.4C6 6.8 10 3.5 14.6 3.7C19.6 3.9 23.4 8.2 23 13.2C22.6 18 18.6 21.7 13.8 21.7C12.2 21.7 10.7 21.3 9.4 20.5L5 23Z"
-                      stroke="currentColor"
-                      strokeWidth="1.25"
-                    />
-                    <path d="M10.5 10.2C11.2 13.2 13.8 15.8 16.8 16.5" stroke="currentColor" strokeWidth="1.25" />
-                  </svg>
-                  <span className="contact-card__label">Let&apos;s Chat</span>
-                </div>
-
-                <span className="contact-card__value tabular">
-                  {BRAND.whatsappDisplay}
-                </span>
-
-                <div className="contact-card__actions">
-                  <button
-                    type="button"
-                    className={`contact-card__copy${copiedChannel === 'phone' ? ' is-copied' : ''}`}
-                    onClick={() => handleCopyChannel('phone', BRAND.whatsappDisplay)}
-                  >
-                    {copiedChannel === 'phone' ? <CheckIcon /> : <CopyIcon />}
-                    <span>{copiedChannel === 'phone' ? 'Number copied' : 'Copy number'}</span>
-                  </button>
-
-                  <a
-                    href={BRAND.whatsappBaseUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-card__open"
-                  >
-                    <span>Open WhatsApp</span>
-                    <ArrowUpRight />
-                  </a>
-                </div>
-              </div>
-            </SpotlightCard>
-
-            <SpotlightCard
-              tilt={2}
-              className={`reveal${channels.isInView ? ' is-visible' : ''}`}
-              style={{ ['--reveal-delay' as string]: '100ms' }}
-            >
-              <div className="contact-card">
-                <div className="contact-card__top">
-                  <span className="contact-card__channel">Email</span>
-                  <a
-                    href={BRAND.emailHref}
-                    className="contact-card__arrow"
-                    aria-label="Send email"
-                  >
-                    <ArrowUpRight />
-                  </a>
-                </div>
-
-                <div className="contact-card__icon-row">
-                  <svg viewBox="0 0 28 28" fill="none" className="contact-card__icon" aria-hidden="true">
-                    <rect x="3.5" y="6.5" width="21" height="15" stroke="currentColor" strokeWidth="1.25" />
-                    <path d="M4 7.5L14 15L24 7.5" stroke="currentColor" strokeWidth="1.25" />
-                  </svg>
-                  <span className="contact-card__label">Send Us an Email</span>
-                </div>
-
-                <span className="contact-card__value">{BRAND.email}</span>
-
-                <div className="contact-card__actions">
-                  <button
-                    type="button"
-                    className={`contact-card__copy${copiedChannel === 'email' ? ' is-copied' : ''}`}
-                    onClick={() => handleCopyChannel('email', BRAND.email)}
-                  >
-                    {copiedChannel === 'email' ? <CheckIcon /> : <CopyIcon />}
-                    <span>{copiedChannel === 'email' ? 'Email copied' : 'Copy email'}</span>
-                  </button>
-
-                  <a href={BRAND.emailHref} className="contact-card__open">
-                    <span>Compose email</span>
-                    <ArrowUpRight />
-                  </a>
-                </div>
-              </div>
-            </SpotlightCard>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Main Contact Form */}
+      {/* 2. Main Contact Form & Direct Contact Cards */}
       <section
         id="enquiry-form"
         ref={formSection.ref}
@@ -437,19 +323,103 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               to understand your goals and how we might help.
             </p>
 
-            <div className="contact-form__direct">
-              <span className="contact-form__direct-label">Direct Options</span>
-              <a href={BRAND.emailHref} className="contact-form__direct-link">
-                {BRAND.email}
-              </a>
-              <a
-                href={BRAND.whatsappBaseUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-form__direct-link tabular"
-              >
-                WhatsApp: {BRAND.whatsappDisplay}
-              </a>
+            <div className="contact-sidebar-cards" aria-label="Direct contact channels">
+              <SpotlightCard tilt={2} className="contact-sidebar-card">
+                <div className="contact-card contact-card--compact">
+                  <div className="contact-card__top">
+                    <span className="contact-card__channel">WhatsApp</span>
+                    <a
+                      href={BRAND.whatsappBaseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-card__arrow"
+                      aria-label="Open WhatsApp chat"
+                    >
+                      <ArrowUpRight />
+                    </a>
+                  </div>
+
+                  <div className="contact-card__icon-row">
+                    <svg viewBox="0 0 28 28" fill="none" className="contact-card__icon" aria-hidden="true">
+                      <path
+                        d="M5 23L6.8 17.6C5.6 15.8 5 13.7 5.3 11.4C6 6.8 10 3.5 14.6 3.7C19.6 3.9 23.4 8.2 23 13.2C22.6 18 18.6 21.7 13.8 21.7C12.2 21.7 10.7 21.3 9.4 20.5L5 23Z"
+                        stroke="currentColor"
+                        strokeWidth="1.25"
+                      />
+                      <path d="M10.5 10.2C11.2 13.2 13.8 15.8 16.8 16.5" stroke="currentColor" strokeWidth="1.25" />
+                    </svg>
+                    <span className="contact-card__label">Let&apos;s Chat</span>
+                  </div>
+
+                  <span className="contact-card__value contact-card__value--compact tabular">
+                    {BRAND.whatsappDisplay}
+                  </span>
+
+                  <div className="contact-card__actions">
+                    <button
+                      type="button"
+                      className={`contact-card__copy${copiedChannel === 'phone' ? ' is-copied' : ''}`}
+                      onClick={() => handleCopyChannel('phone', BRAND.whatsappDisplay)}
+                    >
+                      {copiedChannel === 'phone' ? <CheckIcon /> : <CopyIcon />}
+                      <span>{copiedChannel === 'phone' ? 'Number copied' : 'Copy number'}</span>
+                    </button>
+
+                    <a
+                      href={BRAND.whatsappBaseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-card__open"
+                    >
+                      <span>Open WhatsApp</span>
+                      <ArrowUpRight />
+                    </a>
+                  </div>
+                </div>
+              </SpotlightCard>
+
+              <SpotlightCard tilt={2} className="contact-sidebar-card">
+                <div className="contact-card contact-card--compact">
+                  <div className="contact-card__top">
+                    <span className="contact-card__channel">Email</span>
+                    <a
+                      href={BRAND.emailHref}
+                      className="contact-card__arrow"
+                      aria-label="Send email"
+                    >
+                      <ArrowUpRight />
+                    </a>
+                  </div>
+
+                  <div className="contact-card__icon-row">
+                    <svg viewBox="0 0 28 28" fill="none" className="contact-card__icon" aria-hidden="true">
+                      <rect x="3.5" y="6.5" width="21" height="15" stroke="currentColor" strokeWidth="1.25" />
+                      <path d="M4 7.5L14 15L24 7.5" stroke="currentColor" strokeWidth="1.25" />
+                    </svg>
+                    <span className="contact-card__label">Send Us an Email</span>
+                  </div>
+
+                  <span className="contact-card__value contact-card__value--compact">
+                    {BRAND.email}
+                  </span>
+
+                  <div className="contact-card__actions">
+                    <button
+                      type="button"
+                      className={`contact-card__copy${copiedChannel === 'email' ? ' is-copied' : ''}`}
+                      onClick={() => handleCopyChannel('email', BRAND.email)}
+                    >
+                      {copiedChannel === 'email' ? <CheckIcon /> : <CopyIcon />}
+                      <span>{copiedChannel === 'email' ? 'Email copied' : 'Copy email'}</span>
+                    </button>
+
+                    <a href={BRAND.emailHref} className="contact-card__open">
+                      <span>Compose email</span>
+                      <ArrowUpRight />
+                    </a>
+                  </div>
+                </div>
+              </SpotlightCard>
             </div>
           </div>
 

@@ -1865,6 +1865,31 @@
   transform: scale(1.04);
 }
 
+/* Sidebar stacked contact channel cards alongside enquiry form */
+.contact-form-section {
+  border-top: 1px solid var(--border);
+}
+
+.contact-sidebar-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: var(--space-3);
+}
+
+.contact-sidebar-card {
+  box-shadow: var(--shadow-card);
+}
+
+.contact-card--compact {
+  gap: 16px;
+  padding: clamp(20px, 2.4vw, 26px);
+}
+
+.contact-card__value--compact {
+  font-size: clamp(1.08rem, 1.5vw, 1.32rem);
+}
+
 /* Interactive Contact Channel Copy Micro-interaction */
 .contact-card__actions {
   display: flex;
