@@ -154,7 +154,7 @@ export function AiAutomationPage({
             <InteractivePlate dark tilt={3.4} parallax={8}>
               <div className="studio-plate studio-plate--dark">
                 <img
-                  src="/visuals/service-ai.jpg"
+                  src="/visuals/service-ai.webp"
                   alt="3D crystalline AI neural core suspended in anodized orbital rings with cobalt optical links"
                   width={1200}
                   height={900}

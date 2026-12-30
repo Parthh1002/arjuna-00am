@@ -7,7 +7,13 @@ import {
 } from '../data/brand';
 import { usePointerSurface } from '../hooks/useInteractiveMotion';
 import { useInView } from '../hooks/useInView';
-import { CheckIcon, CloseIcon, CopyIcon } from './Icons';
+import {
+  CheckIcon,
+  CloseIcon,
+  CopyIcon,
+  GmailIcon,
+  WhatsAppIcon,
+} from './Icons';
 import { PrimaryButton } from './PrimaryButton';
 import { SecondaryButton } from './SecondaryButton';
 
@@ -199,8 +205,12 @@ export function FinalCta({
           <div className="cta-dark__channel">
             <span className="cta-dark__channel-label">Direct Email</span>
             <div className="cta-dark__channel-row">
-              <a href={mailtoHref} className="cta-dark__channel-link">
-                {BRAND.email}
+              <a
+                href={mailtoHref}
+                className="cta-dark__channel-link contact-inline-link"
+              >
+                <GmailIcon className="brand-icon--md" />
+                <span>{BRAND.email}</span>
               </a>
               <button
                 type="button"
@@ -219,11 +229,12 @@ export function FinalCta({
             <div className="cta-dark__channel-row">
               <a
                 href={whatsappHref}
-                className="cta-dark__channel-link tabular"
+                className="cta-dark__channel-link contact-inline-link tabular"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {BRAND.whatsappDisplay}
+                <WhatsAppIcon className="brand-icon--md" />
+                <span>{BRAND.whatsappDisplay}</span>
               </a>
             </div>
           </div>

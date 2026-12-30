@@ -1,13 +1,20 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { BRAND, NAV_ITEMS } from '../data/brand';
 import { NavbarBrandMark } from './NavbarBrandMark';
-import { ArrowUpRight, ChevronDownIcon } from './Icons';
+import {
+  ArrowUpRight,
+  ChevronDownIcon,
+  GmailIcon,
+  WhatsAppIcon,
+} from './Icons';
 import { PrimaryButton } from './PrimaryButton';
 
 interface NavbarProps {
   isScrolled: boolean;
   activeId: string;
   isMenuOpen: boolean;
+  isReady?: boolean;
+  currentRoute?: string;
   onToggleMenu: () => void;
   onCloseMenu: () => void;
   onNavigate?: (href: string) => void;
@@ -63,6 +70,8 @@ export function Navbar({
   isScrolled,
   activeId,
   isMenuOpen,
+  isReady = true,
+  currentRoute,
   onToggleMenu,
   onCloseMenu,
   onNavigate,
@@ -72,12 +81,56 @@ export function Navbar({
   const navRef = useRef<HTMLElement | null>(null);
   const ctaRef = useRef<HTMLDivElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const dropStartRef = useRef<number | null>(null);
+  const dropEndRef = useRef<number | null>(null);
+  const wasReadyRef = useRef(false);
+  const prevRouteRef = useRef<string | undefined>(currentRoute);
   const [openMenu, setOpenMenu] = useState<'services' | 'work' | null>(null);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [overDark, setOverDark] = useState({ nav: false, cta: false, toggle: false });
+  const [isDropping, setIsDropping] = useState(false);
+  const [dropKey, setDropKey] = useState(0);
 
   const currentPath =
-    typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') || '/' : '/';
+    currentRoute !== undefined
+      ? currentRoute
+      : typeof window !== 'undefined'
+        ? window.location.pathname.replace(/\/+$/, '') || '/'
+        : '/';
+
+  // Liquid drop-release entrance on initial load (after BrandIntro) and whenever returning to Home
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isReady || prefersReduced) return;
+
+    const justBecameReady = !wasReadyRef.current;
+    const returnedHome = prevRouteRef.current !== '/' && currentPath === '/';
+    wasReadyRef.current = true;
+    prevRouteRef.current = currentPath;
+
+    if (!justBecameReady && !returnedHome) return;
+
+    if (dropStartRef.current !== null) window.clearTimeout(dropStartRef.current);
+    if (dropEndRef.current !== null) window.clearTimeout(dropEndRef.current);
+
+    const startDelay = returnedHome && !justBecameReady ? 560 : 60;
+    setIsDropping(false);
+
+    dropStartRef.current = window.setTimeout(() => {
+      setDropKey((k) => k + 1);
+      setIsDropping(true);
+      dropEndRef.current = window.setTimeout(() => {
+        setIsDropping(false);
+      }, 1150);
+    }, startDelay);
+
+    return () => {
+      if (dropStartRef.current !== null) window.clearTimeout(dropStartRef.current);
+      if (dropEndRef.current !== null) window.clearTimeout(dropEndRef.current);
+    };
+  }, [isReady, currentPath]);
 
   useEffect(() => {
     const isElementDark = (el: Element | null): boolean => {
@@ -251,8 +304,14 @@ export function Navbar({
             <NavbarBrandMark />
           </a>
 
-          <div className="nav__floating">
+          <div className={`nav__floating${isDropping ? ' is-dropping' : ''}`}>
             <div className="container nav__floating-inner">
+              {isDropping && (
+                <>
+                  <span key={`drop-${dropKey}`} className="nav__drop" aria-hidden="true" />
+                  <span key={`ripple-${dropKey}`} className="nav__drop-ripple" aria-hidden="true" />
+                </>
+              )}
               <div className="nav__spacer" aria-hidden="true" />
 
               <nav
@@ -261,7 +320,7 @@ export function Navbar({
                 aria-label="Primary navigation"
               >
                 <ul className="nav__links nav__links--glass">
-                  {NAV_ITEMS.map((item) => {
+                  {NAV_ITEMS.map((item, idx) => {
                     if (item.id === 'services' || item.id === 'work') {
                       const menuKey = item.id;
                       const isDropdownOpen = openMenu === menuKey;
@@ -270,6 +329,7 @@ export function Navbar({
                       return (
                         <li
                           key={item.id}
+                          style={{ ['--item-idx' as string]: idx }}
                           className={`nav__link-wrap${isDropdownOpen ? ' is-open' : ''}`}
                           onMouseEnter={() => {
                             clearCloseTimer();
@@ -340,7 +400,7 @@ export function Navbar({
                     }
 
                     return (
-                      <li key={item.id}>
+                      <li key={item.id} style={{ ['--item-idx' as string]: idx }}>
                         <a
                           href={item.href}
                           className={`nav__link${activeId === item.id ? ' is-active' : ''}`}
@@ -490,16 +550,23 @@ export function Navbar({
             Start a Project
           </PrimaryButton>
           <div className="mobile-menu__meta">
-            <a href={BRAND.emailHref} tabIndex={isMenuOpen ? 0 : -1}>
-              {BRAND.email}
+            <a
+              href={BRAND.emailHref}
+              className="contact-inline-link"
+              tabIndex={isMenuOpen ? 0 : -1}
+            >
+              <GmailIcon className="brand-icon--sm" />
+              <span>{BRAND.email}</span>
             </a>
             <a
               href={BRAND.whatsappBaseUrl}
               target="_blank"
               rel="noopener noreferrer"
+              className="contact-inline-link tabular"
               tabIndex={isMenuOpen ? 0 : -1}
             >
-              WhatsApp: {BRAND.whatsappDisplay}
+              <WhatsAppIcon className="brand-icon--sm" />
+              <span>{BRAND.whatsappDisplay}</span>
             </a>
           </div>
         </div>

@@ -2,7 +2,14 @@ import { useEffect, useState, type MouseEvent } from 'react';
 import { ContactCTA } from '../components/ContactCTA';
 import { ContactForm } from '../components/ContactForm';
 import { FaqAccordion } from '../components/FaqAccordion';
-import { ArrowUpRight, CheckIcon, CopyIcon } from '../components/Icons';
+import {
+  ArrowUpRight,
+  CheckIcon,
+  CopyIcon,
+  GmailIcon,
+  PhoneIcon,
+  WhatsAppIcon,
+} from '../components/Icons';
 import { InteractivePlate } from '../components/InteractivePlate';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { SecondaryButton } from '../components/SecondaryButton';
@@ -206,12 +213,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 href={BRAND.whatsappBaseUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hero-chip"
+                className="hero-chip contact-inline-link tabular"
               >
-                <span>WhatsApp: {BRAND.whatsappDisplay}</span>
+                <WhatsAppIcon className="brand-icon--sm" />
+                <span>{BRAND.whatsappDisplay}</span>
                 <ArrowUpRight />
               </a>
-              <a href={BRAND.emailHref} className="hero-chip">
+              <a href={BRAND.emailHref} className="hero-chip contact-inline-link">
+                <GmailIcon className="brand-icon--sm" />
                 <span>{BRAND.email}</span>
                 <ArrowUpRight />
               </a>
@@ -340,20 +349,17 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   </div>
 
                   <div className="contact-card__icon-row">
-                    <svg viewBox="0 0 28 28" fill="none" className="contact-card__icon" aria-hidden="true">
-                      <path
-                        d="M5 23L6.8 17.6C5.6 15.8 5 13.7 5.3 11.4C6 6.8 10 3.5 14.6 3.7C19.6 3.9 23.4 8.2 23 13.2C22.6 18 18.6 21.7 13.8 21.7C12.2 21.7 10.7 21.3 9.4 20.5L5 23Z"
-                        stroke="currentColor"
-                        strokeWidth="1.25"
-                      />
-                      <path d="M10.5 10.2C11.2 13.2 13.8 15.8 16.8 16.5" stroke="currentColor" strokeWidth="1.25" />
-                    </svg>
+                    <WhatsAppIcon className="brand-icon--lg" />
                     <span className="contact-card__label">Let&apos;s Chat</span>
                   </div>
 
-                  <span className="contact-card__value contact-card__value--compact tabular">
-                    {BRAND.whatsappDisplay}
-                  </span>
+                  <a
+                    href={`tel:${BRAND.whatsappDisplay.replace(/\s+/g, '')}`}
+                    className="contact-card__value contact-card__value--compact contact-inline-link tabular"
+                  >
+                    <PhoneIcon className="brand-icon--sm" />
+                    <span>{BRAND.whatsappDisplay}</span>
+                  </a>
 
                   <div className="contact-card__actions">
                     <button
@@ -392,16 +398,16 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   </div>
 
                   <div className="contact-card__icon-row">
-                    <svg viewBox="0 0 28 28" fill="none" className="contact-card__icon" aria-hidden="true">
-                      <rect x="3.5" y="6.5" width="21" height="15" stroke="currentColor" strokeWidth="1.25" />
-                      <path d="M4 7.5L14 15L24 7.5" stroke="currentColor" strokeWidth="1.25" />
-                    </svg>
+                    <GmailIcon className="brand-icon--lg" />
                     <span className="contact-card__label">Send Us an Email</span>
                   </div>
 
-                  <span className="contact-card__value contact-card__value--compact">
+                  <a
+                    href={BRAND.emailHref}
+                    className="contact-card__value contact-card__value--compact"
+                  >
                     {BRAND.email}
-                  </span>
+                  </a>
 
                   <div className="contact-card__actions">
                     <button
@@ -547,11 +553,16 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             style={{ ['--reveal-delay' as string]: '110ms' }}
           >
             <PrimaryButton href={BRAND.whatsappBaseUrl} variant="light" external>
+              <WhatsAppIcon className="brand-icon--sm" />
               Chat on WhatsApp
             </PrimaryButton>
-            <span className="contact-whatsapp__num tabular">
-              {BRAND.whatsappDisplay}
-            </span>
+            <a
+              href={`tel:${BRAND.whatsappDisplay.replace(/\s+/g, '')}`}
+              className="contact-whatsapp__num contact-inline-link tabular"
+            >
+              <PhoneIcon className="brand-icon--sm" />
+              <span>{BRAND.whatsappDisplay}</span>
+            </a>
           </div>
         </div>
       </section>

@@ -2,7 +2,14 @@ import type { MouseEvent } from 'react';
 import { BRAND } from '../data/brand';
 import { useInView } from '../hooks/useInView';
 import { AnimatedLogo } from './AnimatedLogo';
-import { ArrowUp, ArrowUpRight } from './Icons';
+import {
+  ArrowUp,
+  ArrowUpRight,
+  GlobeIcon,
+  GmailIcon,
+  LinkedInIcon,
+  WhatsAppIcon,
+} from './Icons';
 import { PrimaryButton } from './PrimaryButton';
 import { SecondaryButton } from './SecondaryButton';
 
@@ -122,6 +129,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 Start a Project
               </PrimaryButton>
               <SecondaryButton href={BRAND.whatsappBaseUrl} variant="text" external>
+                <WhatsAppIcon className="brand-icon--sm" />
                 Chat on WhatsApp
               </SecondaryButton>
             </div>
@@ -180,18 +188,20 @@ export function Footer({ onNavigate }: FooterProps) {
             <h3 className="footer__heading">Contact</h3>
             <ul className="footer__list">
               <li>
-                <a href={BRAND.emailHref} className="footer__link">
-                  {BRAND.email}
+                <a href={BRAND.emailHref} className="footer__link contact-inline-link">
+                  <GmailIcon className="brand-icon--sm" />
+                  <span>{BRAND.email}</span>
                 </a>
               </li>
               <li>
                 <a
                   href={BRAND.whatsappBaseUrl}
-                  className="footer__link tabular"
+                  className="footer__link contact-inline-link tabular"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  WhatsApp: {BRAND.whatsappDisplay}
+                  <WhatsAppIcon className="brand-icon--sm" />
+                  <span>{BRAND.whatsappDisplay}</span>
                   <ArrowUpRight />
                 </a>
               </li>
@@ -207,22 +217,24 @@ export function Footer({ onNavigate }: FooterProps) {
               <li>
                 <a
                   href={BRAND.founder.linkedinUrl}
-                  className="footer__link"
+                  className="footer__link contact-inline-link"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  LinkedIn
+                  <LinkedInIcon className="brand-icon--sm" />
+                  <span>LinkedIn</span>
                   <ArrowUpRight />
                 </a>
               </li>
               <li>
                 <a
                   href={BRAND.founder.portfolioUrl}
-                  className="footer__link"
+                  className="footer__link contact-inline-link"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Personal Portfolio
+                  <GlobeIcon className="brand-icon--sm" />
+                  <span>Personal Portfolio</span>
                   <ArrowUpRight />
                 </a>
               </li>

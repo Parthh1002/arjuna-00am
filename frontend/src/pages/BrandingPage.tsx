@@ -157,7 +157,7 @@ export function BrandingPage({
             <InteractivePlate tilt={3.2} parallax={7}>
               <div className="studio-plate">
                 <img
-                  src="/visuals/service-branding.jpg"
+                  src="/visuals/service-branding.webp"
                   alt="3D minimalist branding composition of anodized cube, ceramic sphere, and frosted-glass swatch plates"
                   width={1200}
                   height={900}

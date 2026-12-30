@@ -369,7 +369,7 @@ export function ServicesPage({
               >
                 <div className="specialist-card__media">
                   <img
-                    src="/visuals/service-seo.jpg"
+                    src="/visuals/service-seo.webp"
                     alt="3D ascending glass and obsidian prism steps with optical lens"
                     width={1200}
                     height={900}
@@ -413,7 +413,7 @@ export function ServicesPage({
               >
                 <div className="specialist-card__media">
                   <img
-                    src="/visuals/service-branding.jpg"
+                    src="/visuals/service-branding.webp"
                     alt="3D geometric design sculpture with frosted glass swatch plates"
                     width={1200}
                     height={900}

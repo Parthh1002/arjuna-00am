@@ -97,7 +97,7 @@ export function BrandIntro({ onComplete }: BrandIntroProps) {
 
         <div className="brand-intro__logo-frame">
           <img
-            src="/brand/arjuna-00am-logo-tight.png"
+            src="/brand/arjuna-00am-logo-tight.webp"
             alt="ARJUNA 00AM — Dream. Code. Create."
             width={1112}
             height={892}
@@ -108,7 +108,7 @@ export function BrandIntro({ onComplete }: BrandIntroProps) {
           />
 
           <img
-            src="/brand/arjuna-00am-logo-tight.png"
+            src="/brand/arjuna-00am-logo-tight.webp"
             alt=""
             aria-hidden="true"
             width={1112}
@@ -119,7 +119,7 @@ export function BrandIntro({ onComplete }: BrandIntroProps) {
           />
 
           <img
-            src="/brand/arjuna-00am-logo-tight.png"
+            src="/brand/arjuna-00am-logo-tight.webp"
             alt=""
             aria-hidden="true"
             width={1112}

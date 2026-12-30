@@ -10,7 +10,7 @@ export function NavbarBrandMark() {
     <span className="nav-brand">
       <span className="nav-brand__symbol-box">
         <img
-          src="/brand/arjuna-symbol.png"
+          src="/brand/arjuna-symbol.webp"
           alt="ARJUNA 00AM symbol"
           width={512}
           height={512}

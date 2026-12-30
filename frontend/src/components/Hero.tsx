@@ -51,7 +51,7 @@ export function Hero() {
           <InteractivePlate tilt={3.2} parallax={7}>
             <div className="hero-sculpture">
               <img
-                src="/visuals/hero-sculpture.jpg"
+                src="/visuals/hero-sculpture.webp"
                 alt="Minimalist obsidian, brushed titanium, and optical glass geometric sculpture representing ARJUNA 00AM precision engineering"
                 width={1024}
                 height={1024}

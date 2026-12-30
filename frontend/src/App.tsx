@@ -190,6 +190,8 @@ export function App() {
         isScrolled={isScrolled}
         activeId={activeId}
         isMenuOpen={isMenuOpen}
+        isReady={!showIntro}
+        currentRoute={route}
         onToggleMenu={handleToggleMenu}
         onCloseMenu={handleCloseMenu}
         onNavigate={navigate}

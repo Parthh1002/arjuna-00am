@@ -1,7 +1,7 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { BRAND } from '../data/brand';
 import { BUDGET_OPTIONS, SERVICE_OPTIONS } from '../data/contact';
-import { ArrowUpRight } from './Icons';
+import { ArrowUpRight, GmailIcon, WhatsAppIcon } from './Icons';
 
 interface ContactFormProps {
   preselectedService?: string;
@@ -401,10 +401,12 @@ export function ContactForm({ preselectedService }: ContactFormProps) {
               rel="noopener noreferrer"
               className="btn btn--secondary"
             >
+              <WhatsAppIcon className="brand-icon--sm" />
               Chat on WhatsApp
               <ArrowUpRight />
             </a>
             <a href={BRAND.emailHref} className="btn btn--secondary">
+              <GmailIcon className="brand-icon--sm" />
               Email {BRAND.email}
               <ArrowUpRight />
             </a>
@@ -420,6 +422,7 @@ export function ContactForm({ preselectedService }: ContactFormProps) {
               href={`${BRAND.emailHref}?subject=${encodeURIComponent(submitState.handoffSubject)}&body=${encodeURIComponent(submitState.handoffBody)}`}
               className="btn btn--primary"
             >
+              <GmailIcon className="brand-icon--sm" />
               Open Pre-filled Email
               <ArrowUpRight />
             </a>
@@ -429,6 +432,7 @@ export function ContactForm({ preselectedService }: ContactFormProps) {
               rel="noopener noreferrer"
               className="btn btn--secondary"
             >
+              <WhatsAppIcon className="brand-icon--sm" />
               Send via WhatsApp
               <ArrowUpRight />
             </a>

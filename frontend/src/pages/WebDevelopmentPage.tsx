@@ -189,7 +189,7 @@ export function WebDevelopmentPage({
             <InteractivePlate tilt={3.2} parallax={7}>
               <div className="studio-plate">
                 <img
-                  src="/visuals/service-web.jpg"
+                  src="/visuals/service-web.webp"
                   alt="3D floating frosted-glass modular web architecture layers with cobalt accent"
                   width={1200}
                   height={900}

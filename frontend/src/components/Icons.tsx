@@ -148,6 +148,98 @@ export function ChevronDownIcon({ className }: IconProps) {
   );
 }
 
+/* Official Brand & Contact Symbols */
+export function GmailIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className ? `brand-icon ${className}` : 'brand-icon'}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M2.5 6.8V18.2C2.5 19.2 3.3 20 4.3 20H6.5V11.3L12 15.4L17.5 11.3V20H19.7C20.7 20 21.5 19.2 21.5 18.2V6.8C21.5 5.3 19.8 4.4 18.6 5.3L12 10.25L5.4 5.3C4.2 4.4 2.5 5.3 2.5 6.8Z"
+        fill="#FFFFFF"
+      />
+      <path d="M2.5 7.4V18.2C2.5 19.2 3.3 20 4.3 20H6.5V11.2L2.5 8.2V7.4Z" fill="#4285F4" />
+      <path d="M21.5 7.4V18.2C21.5 19.2 20.7 20 19.7 20H17.5V11.2L21.5 8.2V7.4Z" fill="#34A853" />
+      <path d="M17.5 11.2V5.95L18.6 5.15C19.8 4.28 21.5 5.14 21.5 6.62V8.2L17.5 11.2Z" fill="#FBBC04" />
+      <path d="M6.5 11.2V5.95L12 10.05L17.5 5.95V11.2L12 15.3L6.5 11.2Z" fill="#EA4335" />
+      <path d="M2.5 6.62C2.5 5.14 4.2 4.28 5.4 5.15L6.5 5.95V11.2L2.5 8.2V6.62Z" fill="#C5221F" />
+    </svg>
+  );
+}
+
+export function WhatsAppIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className ? `brand-icon ${className}` : 'brand-icon'}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M12 2.25C6.62 2.25 2.25 6.62 2.25 12C2.25 13.78 2.73 15.45 3.57 16.89L2.25 21.75L7.23 20.45C8.63 21.22 10.26 21.75 12 21.75C17.38 21.75 21.75 17.38 21.75 12C21.75 6.62 17.38 2.25 12 2.25Z"
+        fill="#25D366"
+      />
+      <path
+        d="M16.95 14.37C16.71 14.25 15.52 13.66 15.3 13.58C15.08 13.5 14.92 13.46 14.76 13.7C14.6 13.94 14.14 14.48 14 14.64C13.86 14.8 13.72 14.82 13.48 14.7C13.24 14.58 12.46 14.32 11.54 13.5C10.82 12.86 10.34 12.07 10.2 11.83C10.06 11.59 10.18 11.46 10.3 11.34C10.41 11.23 10.54 11.06 10.66 10.92C10.78 10.78 10.82 10.68 10.9 10.52C10.98 10.36 10.94 10.22 10.88 10.1C10.82 9.98 10.34 8.8 10.14 8.32C9.95 7.85 9.75 7.91 9.6 7.91H9.14C8.98 7.91 8.72 7.97 8.5 8.21C8.28 8.45 7.66 9.03 7.66 10.21C7.66 11.39 8.52 12.53 8.64 12.69C8.76 12.85 10.33 15.27 12.74 16.31C13.31 16.56 13.76 16.71 14.11 16.82C14.69 17 15.21 16.98 15.63 16.91C16.09 16.84 17.05 16.33 17.25 15.77C17.45 15.21 17.45 14.73 17.39 14.63C17.33 14.53 17.19 14.49 16.95 14.37Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+export function LinkedInIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className ? `brand-icon ${className}` : 'brand-icon'}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2" />
+      <path
+        d="M7.65 9.75H5.25V17.75H7.65V9.75ZM6.45 6C5.68 6 5.05 6.63 5.05 7.4C5.05 8.17 5.68 8.8 6.45 8.8C7.22 8.8 7.85 8.17 7.85 7.4C7.85 6.63 7.22 6 6.45 6ZM13.5 9.55C12.33 9.55 11.55 10.19 11.23 10.8H11.2V9.75H8.9V17.75H11.3V13.79C11.3 12.75 11.5 11.74 12.79 11.74C14.06 11.74 14.08 12.93 14.08 13.86V17.75H16.48V13.36C16.48 11.2 16.01 9.55 13.5 9.55Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+export function PhoneIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className ? `brand-icon ${className}` : 'brand-icon'}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5.5" fill="#16A34A" />
+      <path
+        d="M16.95 14.78L15.17 14.11C14.75 13.95 14.28 14.07 13.99 14.4L13.26 15.22C11.61 14.37 10.26 13.02 9.41 11.37L10.23 10.64C10.56 10.35 10.68 9.88 10.52 9.46L9.85 7.68C9.65 7.16 9.08 6.89 8.55 7.05L7.12 7.48C6.65 7.62 6.35 8.08 6.4 8.57C6.89 13.35 10.65 17.11 15.43 17.6C15.92 17.65 16.38 17.35 16.52 16.88L16.95 15.45C17.11 14.92 16.84 14.35 16.32 14.15Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+export function GlobeIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className ? `brand-icon ${className}` : 'brand-icon'}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9.5" fill="#315EFB" />
+      <ellipse cx="12" cy="12" rx="4.2" ry="9" stroke="#FFFFFF" strokeWidth="1.4" />
+      <path d="M3.2 9H20.8M3.2 15H20.8" stroke="#FFFFFF" strokeWidth="1.4" />
+      <circle cx="12" cy="12" r="9.2" stroke="#315EFB" strokeWidth="0.6" />
+    </svg>
+  );
+}
+
 export function FlipCueIcon({ className }: IconProps) {
   return (
     <svg

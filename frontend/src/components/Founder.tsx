@@ -1,5 +1,6 @@
 import { BRAND } from '../data/brand';
 import { useInView } from '../hooks/useInView';
+import { GlobeIcon, LinkedInIcon } from './Icons';
 import { InteractivePlate } from './InteractivePlate';
 import { PrimaryButton } from './PrimaryButton';
 import { SecondaryButton } from './SecondaryButton';
@@ -135,9 +136,11 @@ export function Founder({
             style={{ ['--reveal-delay' as string]: '280ms' }}
           >
             <PrimaryButton href={founder.portfolioUrl} external>
+              <GlobeIcon className="brand-icon--sm" />
               Personal Portfolio
             </PrimaryButton>
             <SecondaryButton href={founder.linkedinUrl} external>
+              <LinkedInIcon className="brand-icon--sm" />
               Connect on LinkedIn
             </SecondaryButton>
           </div>

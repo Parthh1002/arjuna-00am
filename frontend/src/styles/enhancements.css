@@ -1177,7 +1177,7 @@
   transform: translateY(-1px);
 }
 
-.hero-chip svg {
+.hero-chip svg.icon-ne {
   width: 11px;
   height: 11px;
   color: var(--accent);

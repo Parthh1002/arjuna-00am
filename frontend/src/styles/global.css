@@ -18,8 +18,9 @@ body {
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.65;
+  font-size: clamp(1rem, 1.03vw, 1.0625rem);
+  line-height: 1.66;
+  letter-spacing: -0.006em;
   overflow-x: clip;
 }
 
@@ -117,11 +118,11 @@ svg {
   display: inline-flex;
   align-items: flex-start;
   gap: 12px;
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted-ink);
   font-variant-numeric: tabular-nums;
@@ -151,23 +152,56 @@ svg {
 
 .section-heading {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.6vw, 3.25rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.032em;
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.036em;
   color: var(--ink);
   text-wrap: balance;
 }
 
 .section-lead {
-  font-size: clamp(1rem, 1.15vw, 1.125rem);
-  line-height: 1.65;
-  color: var(--muted-ink);
-  max-width: 54ch;
+  font-size: clamp(1.04rem, 1.22vw, 1.18rem);
+  line-height: 1.64;
+  letter-spacing: -0.008em;
+  color: var(--soft-ink);
+  max-width: 56ch;
 }
 
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Authentic Brand & Contact Symbol Primitives */
+svg.brand-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  opacity: 1;
+}
+
+svg.brand-icon.brand-icon--sm {
+  width: 17px;
+  height: 17px;
+  opacity: 1;
+}
+
+svg.brand-icon.brand-icon--md {
+  width: 21px;
+  height: 21px;
+  opacity: 1;
+}
+
+svg.brand-icon.brand-icon--lg {
+  width: 28px;
+  height: 28px;
+  opacity: 1;
+}
+
+.contact-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
 }
 
 /* Buttons */
@@ -178,12 +212,12 @@ svg {
   justify-content: center;
   gap: 10px;
   min-height: 48px;
-  padding: 0 24px;
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 500;
+  padding: 0 26px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.012em;
   border-radius: var(--radius-xs);
   white-space: nowrap;
   transition:

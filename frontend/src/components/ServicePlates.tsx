@@ -12,18 +12,18 @@ const PHOTO_PLATES: Partial<
   >
 > = {
   web: {
-    src: '/visuals/service-web.jpg',
+    src: '/visuals/service-web.webp',
     alt: 'Modular frosted-glass web architecture 3D visual',
     label: '3D SYSTEM / WEB',
   },
   ai: {
-    src: '/visuals/service-ai.jpg',
+    src: '/visuals/service-ai.webp',
     alt: 'Precision AI neural core and orbital rings 3D visual',
     label: '3D CORE / AI',
     dark: true,
   },
   maintenance: {
-    src: '/visuals/service-maintenance.jpg',
+    src: '/visuals/service-maintenance.webp',
     alt: 'Precision concentric gimbal rings representing continuous reliability',
     label: '3D SYSTEM / SUPPORT',
   },

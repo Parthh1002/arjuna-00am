@@ -10,7 +10,7 @@ interface BrandLogoProps {
 export function BrandLogo({ className, priority = false }: BrandLogoProps) {
   return (
     <img
-      src="/brand/arjuna-00am-logo-tight.png"
+      src="/brand/arjuna-00am-logo-tight.webp"
       alt="ARJUNA 00AM — Dream. Code. Create."
       width={1112}
       height={892}

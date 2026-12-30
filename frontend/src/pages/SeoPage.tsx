@@ -154,7 +154,7 @@ export function SeoPage({
             <InteractivePlate tilt={3.2} parallax={7}>
               <div className="studio-plate">
                 <img
-                  src="/visuals/service-seo.jpg"
+                  src="/visuals/service-seo.webp"
                   alt="3D ascending matte-black and frosted-glass prism steps with cobalt optical lens sphere"
                   width={1200}
                   height={900}

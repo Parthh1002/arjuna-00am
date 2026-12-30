@@ -34,7 +34,7 @@ const VISUAL_SERVICES: VisualServiceCard[] = [
     href: '/services/web-development',
     isLive: true,
     span: 6,
-    image: '/visuals/service-web.jpg',
+    image: '/visuals/service-web.webp',
     imageAlt: '3D frosted-glass modular web interface panels',
   },
   {
@@ -46,7 +46,7 @@ const VISUAL_SERVICES: VisualServiceCard[] = [
     isLive: true,
     span: 6,
     dark: true,
-    image: '/visuals/service-ai.jpg',
+    image: '/visuals/service-ai.webp',
     imageAlt: '3D obsidian neural core with cobalt optical pathways',
   },
   {
@@ -67,7 +67,7 @@ const VISUAL_SERVICES: VisualServiceCard[] = [
     href: '/services/seo',
     isLive: true,
     span: 4,
-    image: '/visuals/service-seo.jpg',
+    image: '/visuals/service-seo.webp',
     imageAlt: '3D ascending prism steps with optical magnifying sphere',
   },
   {
@@ -78,7 +78,7 @@ const VISUAL_SERVICES: VisualServiceCard[] = [
     href: '/services/graphic-design-branding',
     isLive: true,
     span: 4,
-    image: '/visuals/service-branding.jpg',
+    image: '/visuals/service-branding.webp',
     imageAlt: '3D geometric branding objects and glass swatch plates',
   },
   {
@@ -89,7 +89,7 @@ const VISUAL_SERVICES: VisualServiceCard[] = [
     href: '#contact',
     isLive: false,
     span: 6,
-    image: '/visuals/service-maintenance.jpg',
+    image: '/visuals/service-maintenance.webp',
     imageAlt: '3D precision concentric gimbal rings around cobalt core',
   },
   {

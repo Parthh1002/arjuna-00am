@@ -294,13 +294,13 @@ export function CapabilitiesPage({ onNavigate }: CapabilitiesPageProps) {
               const isDark = area.key === 'ai';
               const thumb =
                 area.key === 'websites'
-                  ? '/visuals/service-web.jpg'
+                  ? '/visuals/service-web.webp'
                   : area.key === 'ai'
-                    ? '/visuals/service-ai.jpg'
+                    ? '/visuals/service-ai.webp'
                     : area.key === 'growth'
-                      ? '/visuals/service-seo.jpg'
+                      ? '/visuals/service-seo.webp'
                       : area.key === 'branding'
-                        ? '/visuals/service-branding.jpg'
+                        ? '/visuals/service-branding.webp'
                         : null;
               const isMediaRow = thumb !== null;
 
