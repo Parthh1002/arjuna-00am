@@ -52,8 +52,18 @@
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-flip: cubic-bezier(0.25, 0.9, 0.32, 1);
   --duration-fast: 220ms;
   --duration-base: 420ms;
   --duration-slow: 820ms;
   --duration-draw: 1350ms;
+  --duration-flip: 680ms;
+
+  /* Depth & Elevation */
+  --perspective-card: 1300px;
+  --shadow-nav: 0 12px 32px -22px rgba(23, 23, 23, 0.16);
+  --shadow-card: 0 1px 2px rgba(23, 23, 23, 0.03), 0 16px 40px -28px rgba(23, 23, 23, 0.16);
+  --shadow-card-hover: 0 2px 6px rgba(23, 23, 23, 0.04), 0 28px 60px -28px rgba(23, 23, 23, 0.22);
+  --shadow-dropdown: 0 24px 64px -20px rgba(23, 23, 23, 0.18), 0 2px 8px rgba(23, 23, 23, 0.04);
+  --surface-warm: #f2f2ee;
 }

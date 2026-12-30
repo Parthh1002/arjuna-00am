@@ -1,13 +1,38 @@
 import type { MouseEvent } from 'react';
-import { BRAND, NAV_ITEMS } from '../data/brand';
-import { BrandLogo } from './BrandLogo';
+import { BRAND } from '../data/brand';
+import { useInView } from '../hooks/useInView';
+import { AnimatedLogo } from './AnimatedLogo';
 import { ArrowUp, ArrowUpRight } from './Icons';
+import { PrimaryButton } from './PrimaryButton';
+import { SecondaryButton } from './SecondaryButton';
 
 interface FooterProps {
   onNavigate?: (href: string) => void;
 }
 
+const FOOTER_NAV_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Capabilities', href: '/capabilities' },
+  { label: 'Contact', href: '/contact' },
+] as const;
+
+const FOOTER_SERVICE_LINKS = [
+  { label: 'Web Development', href: '/services/web-development' },
+  { label: 'Application Development', href: '/services/application-development' },
+  { label: 'AI & Business Automation', href: '/services/ai-business-automation' },
+  { label: 'SEO Services', href: '/services/seo' },
+  { label: 'Graphic Design & Branding', href: '/services/graphic-design-branding' },
+] as const;
+
+/**
+ * Grand editorial closing footer anchored by the complete untouched ARJUNA 00AM logo,
+ * bold responsive brand statement, choreographed scroll reveals, animated hairline divider,
+ * verified navigation/services/contact/social links, and minimal copyright signature.
+ */
 export function Footer({ onNavigate }: FooterProps) {
+  const { ref, isInView } = useInView<HTMLElement>({ threshold: 0.08 });
   const currentYear = new Date().getFullYear();
 
   const handleBackToTop = () => {
@@ -32,30 +57,90 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="footer">
+    <footer
+      ref={ref}
+      className={`footer footer--grand${isInView ? ' is-visible' : ''}`}
+      aria-label="Site footer"
+    >
       <div className="container">
-        <div className="footer__grid">
-          <div className="footer__brand-col">
+        {/* Tier A: Monumental Brand Signature + Statement */}
+        <div className="footer-grand__hero">
+          <div
+            className={`footer-grand__brand-stage reveal${isInView ? ' is-visible' : ''}`}
+            style={{ ['--reveal-delay' as string]: '120ms' }}
+          >
             <a
               href="/"
-              className="brand-logo footer__logo"
+              className="footer-grand__logo-link"
               aria-label="ARJUNA 00AM — Home"
               onClick={(event) => handleLinkClick(event, '/')}
             >
-              <BrandLogo />
+              <AnimatedLogo variant="footer" />
             </a>
-            <p className="footer__tagline">{BRAND.tagline}</p>
-            <p className="footer__positioning">
-              Digital technology and creative solutions built with clarity and
-              purpose.
+            <p className="footer-grand__positioning">
+              Digital technology and creative solutions built with clarity,
+              precision, and long-term purpose.
             </p>
           </div>
 
-          <div>
+          <div className="footer-grand__statement-col">
+            <span
+              className={`footer-grand__eyebrow reveal${isInView ? ' is-visible' : ''}`}
+            >
+              {BRAND.name} / Next Chapter
+            </span>
+
+            <h2 className="footer-grand__statement">
+              <span className={`reveal-mask${isInView ? ' is-visible' : ''}`}>
+                <span
+                  className="reveal-mask__inner"
+                  style={{ ['--reveal-delay' as string]: '40ms' }}
+                >
+                  LET&apos;S BUILD SOMETHING
+                </span>
+              </span>
+              <span className={`reveal-mask${isInView ? ' is-visible' : ''}`}>
+                <span
+                  className="reveal-mask__inner footer-grand__statement-accent"
+                  style={{ ['--reveal-delay' as string]: '140ms' }}
+                >
+                  EXTRAORDINARY.
+                </span>
+              </span>
+            </h2>
+
+            <div
+              className={`footer-grand__actions reveal${isInView ? ' is-visible' : ''}`}
+              style={{ ['--reveal-delay' as string]: '220ms' }}
+            >
+              <PrimaryButton
+                href="/contact"
+                onClick={(event) =>
+                  handleLinkClick(event as MouseEvent<HTMLAnchorElement>, '/contact')
+                }
+              >
+                Start a Project
+              </PrimaryButton>
+              <SecondaryButton href={BRAND.whatsappBaseUrl} variant="text" external>
+                Chat on WhatsApp
+              </SecondaryButton>
+            </div>
+          </div>
+        </div>
+
+        {/* Tier B: Animated Hairline Divider */}
+        <span className="footer-grand__divider" aria-hidden="true" />
+
+        {/* Tier C: Balanced Staggered Columns */}
+        <div className="footer-grand__grid">
+          <div
+            className={`footer-grand__col reveal${isInView ? ' is-visible' : ''}`}
+            style={{ ['--reveal-delay' as string]: '180ms' }}
+          >
             <h3 className="footer__heading">Navigation</h3>
             <ul className="footer__list">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.id}>
+              {FOOTER_NAV_LINKS.map((item) => (
+                <li key={item.href}>
                   <a
                     href={item.href}
                     className="footer__link"
@@ -68,7 +153,30 @@ export function Footer({ onNavigate }: FooterProps) {
             </ul>
           </div>
 
-          <div>
+          <div
+            className={`footer-grand__col reveal${isInView ? ' is-visible' : ''}`}
+            style={{ ['--reveal-delay' as string]: '250ms' }}
+          >
+            <h3 className="footer__heading">Services</h3>
+            <ul className="footer__list">
+              {FOOTER_SERVICE_LINKS.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="footer__link"
+                    onClick={(event) => handleLinkClick(event, item.href)}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div
+            className={`footer-grand__col reveal${isInView ? ' is-visible' : ''}`}
+            style={{ ['--reveal-delay' as string]: '320ms' }}
+          >
             <h3 className="footer__heading">Contact</h3>
             <ul className="footer__list">
               <li>
@@ -83,14 +191,17 @@ export function Footer({ onNavigate }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {BRAND.whatsappDisplay}
+                  WhatsApp: {BRAND.whatsappDisplay}
                   <ArrowUpRight />
                 </a>
               </li>
             </ul>
           </div>
 
-          <div>
+          <div
+            className={`footer-grand__col reveal${isInView ? ' is-visible' : ''}`}
+            style={{ ['--reveal-delay' as string]: '390ms' }}
+          >
             <h3 className="footer__heading">Connect</h3>
             <ul className="footer__list">
               <li>
@@ -119,8 +230,17 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="footer__bottom">
-          <p>© {currentYear} {BRAND.name}. All rights reserved.</p>
+        {/* Tier D: Minimal Copyright Signature Bar */}
+        <div
+          className={`footer-grand__bottom reveal${isInView ? ' is-visible' : ''}`}
+          style={{ ['--reveal-delay' as string]: '460ms' }}
+        >
+          <p className="footer-grand__copy">
+            &copy; {currentYear} {BRAND.name}. ALL RIGHTS RESERVED.
+          </p>
+          <span className="footer-grand__signature" aria-hidden="true">
+            DREAM. CODE. CREATE.
+          </span>
           <button
             type="button"
             className="footer__back-top"
@@ -135,3 +255,5 @@ export function Footer({ onNavigate }: FooterProps) {
     </footer>
   );
 }
+
+export { Footer as PremiumFooter };

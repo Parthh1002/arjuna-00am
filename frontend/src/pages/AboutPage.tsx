@@ -1,7 +1,10 @@
 import { ContactCTA } from '../components/ContactCTA';
+import { FlipCard } from '../components/FlipCard';
 import { Founder } from '../components/Founder';
 import { ArrowUpRight, IndustryIcon, ValueIcon } from '../components/Icons';
+import { InteractivePlate } from '../components/InteractivePlate';
 import { SectionHeading } from '../components/SectionHeading';
+import { SpotlightCard } from '../components/SpotlightCard';
 import {
   ABOUT_FOUNDER_BIO,
   ABOUT_MISSION,
@@ -71,11 +74,12 @@ export function AboutPage({
           </div>
 
           <div className="about-hero__visual" aria-hidden="true">
-            <svg
-              className="about-hero__svg"
-              viewBox="0 0 320 320"
-              fill="none"
-            >
+            <InteractivePlate tilt={3.4} parallax={7}>
+              <svg
+                className="about-hero__svg"
+                viewBox="0 0 320 320"
+                fill="none"
+              >
               <line x1="0" y1="160" x2="320" y2="160" stroke="#EAEAEA" strokeWidth="0.9" />
               <line x1="160" y1="0" x2="160" y2="320" stroke="#EAEAEA" strokeWidth="0.9" />
               <circle
@@ -122,7 +126,8 @@ export function AboutPage({
               <circle cx="288" cy="160" r="3" fill="#171717" className="hero-plate__fade" style={{ ['--fade-delay' as string]: '900ms' }} />
               <text x="14" y="24" className="hero-plate__label">ABOUT / 00</text>
               <text x="306" y="304" textAnchor="end" className="hero-plate__label">EST. IN</text>
-            </svg>
+              </svg>
+            </InteractivePlate>
           </div>
         </div>
 
@@ -145,7 +150,7 @@ export function AboutPage({
         aria-labelledby="our-story-heading"
       >
         <div className="container statement__grid">
-          <div className={`statement__aside reveal${story.isInView ? ' is-visible' : ''}`}>
+          <div className={`statement__aside statement__aside--sticky reveal${story.isInView ? ' is-visible' : ''}`}>
             <p className="eyebrow">Our Story</p>
             <span className="statement__index" aria-hidden="true">
               01 / ORIGIN
@@ -183,8 +188,11 @@ export function AboutPage({
         aria-label="Our Vision and Mission"
       >
         <div className="container">
-          <div className="about-vm__grid">
-            <article className={`about-vm__panel reveal${vm.isInView ? ' is-visible' : ''}`}>
+          <div className="about-vm__grid about-vm__grid--enhanced">
+            <SpotlightCard
+              tilt={1.8}
+              className={`about-vm__panel about-vm__panel--light reveal${vm.isInView ? ' is-visible' : ''}`}
+            >
               <div className="about-vm__header">
                 <p className="eyebrow">Our Vision</p>
                 <svg className="about-vm__glyph" viewBox="0 0 36 36" fill="none" aria-hidden="true">
@@ -194,14 +202,16 @@ export function AboutPage({
                 </svg>
               </div>
               <p className="about-vm__statement">{ABOUT_VISION}</p>
-            </article>
+            </SpotlightCard>
 
-            <article
-              className={`about-vm__panel reveal${vm.isInView ? ' is-visible' : ''}`}
+            <SpotlightCard
+              dark
+              tilt={1.8}
+              className={`about-vm__panel about-vm__panel--dark reveal${vm.isInView ? ' is-visible' : ''}`}
               style={{ ['--reveal-delay' as string]: '120ms' }}
             >
               <div className="about-vm__header">
-                <p className="eyebrow">Our Mission</p>
+                <p className="eyebrow eyebrow--dark">Our Mission</p>
                 <svg className="about-vm__glyph" viewBox="0 0 36 36" fill="none" aria-hidden="true">
                   <circle cx="18" cy="18" r="12" stroke="currentColor" strokeWidth="1.25" />
                   <line x1="18" y1="6" x2="18" y2="30" stroke="currentColor" strokeWidth="1.25" strokeOpacity="0.35" />
@@ -210,7 +220,7 @@ export function AboutPage({
                 </svg>
               </div>
               <p className="about-vm__statement">{ABOUT_MISSION}</p>
-            </article>
+            </SpotlightCard>
           </div>
         </div>
       </section>
@@ -229,25 +239,42 @@ export function AboutPage({
             isInView={philosophy.isInView}
           />
 
-          <div className="values__grid">
+          <div className="flip-grid flip-grid--2">
             {ABOUT_PHILOSOPHY.map((item, idx) => (
-              <article
+              <div
                 key={item.number}
-                className={`value-card reveal${philosophy.isInView ? ' is-visible' : ''}`}
+                className={`reveal${philosophy.isInView ? ' is-visible' : ''}`}
                 style={{ ['--reveal-delay' as string]: `${100 + idx * 75}ms` }}
               >
-                <div className="value-card__top">
-                  <span className="value-card__num">{item.number}.</span>
-                  <ValueIcon iconKey={item.iconKey} className="value-card__icon" />
-                </div>
+                <FlipCard
+                  ariaLabel={`${item.number} ${item.title}`}
+                  frontHint="Read belief"
+                  backHint="Return"
+                  front={
+                    <>
+                      <div className="flip-front__top">
+                        <span className="flip-front__num">{item.number}.</span>
+                        <ValueIcon iconKey={item.iconKey} className="value-card__icon" />
+                      </div>
 
-                <div>
-                  <h3 className="value-card__title">{item.title}</h3>
-                  <p className="value-card__desc about-philosophy__desc">
-                    {item.description}
-                  </p>
-                </div>
-              </article>
+                      <div className="flip-front__spacer" />
+
+                      <div>
+                        <h3 className="flip-front__title">{item.title}</h3>
+                      </div>
+                    </>
+                  }
+                  back={
+                    <>
+                      <div className="flip-back__head">
+                        <span className="flip-back__tag">Philosophy / {item.number}</span>
+                      </div>
+                      <h3 className="flip-back__title">{item.title}</h3>
+                      <p className="flip-back__text">{item.description}</p>
+                    </>
+                  }
+                />
+              </div>
             ))}
           </div>
         </div>

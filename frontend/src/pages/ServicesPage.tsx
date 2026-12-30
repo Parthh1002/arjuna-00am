@@ -1,8 +1,13 @@
+import type { MouseEvent } from 'react';
 import { ContactCTA } from '../components/ContactCTA';
+import { FlipCard } from '../components/FlipCard';
 import { ArrowUpRight, IndustryIcon, ValueIcon } from '../components/Icons';
+import { InteractivePlate } from '../components/InteractivePlate';
+import { InteractiveTimeline } from '../components/InteractiveTimeline';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { SectionHeading } from '../components/SectionHeading';
 import { ServicePlate } from '../components/ServicePlates';
+import { SpotlightCard } from '../components/SpotlightCard';
 import {
   BRAND,
   INDUSTRIES,
@@ -88,11 +93,10 @@ function DivisionChapter({
             style={{ ['--reveal-delay' as string]: '200ms' }}
           >
             <span className="division__offerings-label">Key Capabilities</span>
-            <ul className="division__offerings">
+            <ul className="offering-chips">
               {division.offerings.map((offering) => (
-                <li key={offering} className="division__offering">
-                  <span className="division__offering-mark" aria-hidden="true" />
-                  <span>{offering}</span>
+                <li key={offering} className="offering-chip">
+                  {offering}
                 </li>
               ))}
             </ul>
@@ -141,7 +145,9 @@ function DivisionChapter({
           className={`division__visual reveal${isInView ? ' is-visible' : ''}`}
           style={{ ['--reveal-delay' as string]: '140ms' }}
         >
-          <ServicePlate plateKey={division.plateKey} indexNumber={division.number} />
+          <InteractivePlate tilt={2.6} parallax={6}>
+            <ServicePlate plateKey={division.plateKey} indexNumber={division.number} />
+          </InteractivePlate>
         </div>
       </div>
     </section>
@@ -155,9 +161,25 @@ export function ServicesPage({
   onNavigate,
 }: ServicesPageProps) {
   const intro = useInView<HTMLElement>({ threshold: 0.14 });
+  const specialist = useInView<HTMLElement>({ threshold: 0.12 });
   const why = useInView<HTMLElement>({ threshold: 0.12 });
-  const process = useInView<HTMLElement>({ threshold: 0.12 });
   const industries = useInView<HTMLElement>({ threshold: 0.12 });
+
+  const handleSpecialistNav = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (
+      !onNavigate ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    event.preventDefault();
+    onNavigate(href);
+  };
 
   const handleExploreDivision = (divisionId: string) => {
     const matched = SERVICES.find((s) => s.id === divisionId);
@@ -203,7 +225,8 @@ export function ServicesPage({
           </div>
 
           <div className="services-hero__visual" aria-hidden="true">
-            <svg className="services-hero__svg" viewBox="0 0 360 360" fill="none">
+            <InteractivePlate tilt={3.2} parallax={7}>
+              <svg className="services-hero__svg" viewBox="0 0 360 360" fill="none">
               {/* Five precision horizontal tracks symbolising 5 service divisions */}
               <line x1="28" y1="68" x2="332" y2="68" stroke="#EAEAEA" strokeWidth="1" />
               <line x1="28" y1="124" x2="332" y2="124" stroke="#EAEAEA" strokeWidth="1" />
@@ -251,7 +274,8 @@ export function ServicesPage({
                 <text x="28" y="226" className="hero-plate__label">04 SOCIAL</text>
                 <text x="28" y="282" className="hero-plate__label">05 SUPPORT</text>
               </g>
-            </svg>
+              </svg>
+            </InteractivePlate>
           </div>
         </div>
 
@@ -318,6 +342,111 @@ export function ServicesPage({
         />
       ))}
 
+      {/* Specialist Standalone Divisions: SEO & Branding */}
+      <section
+        ref={specialist.ref}
+        className="specialist-section"
+        aria-labelledby="specialist-services-heading"
+      >
+        <div className="container">
+          <SectionHeading
+            id="specialist-services-heading"
+            eyebrow="Specialist Disciplines"
+            heading="Visibility and identity, crafted with the same rigour."
+            lead="Dedicated SEO and Graphic Design & Branding capabilities that pair directly with your website, application or digital presence."
+            isInView={specialist.isInView}
+          />
+
+          <div className="specialist-bento">
+            <SpotlightCard
+              tilt={2.2}
+              className={`reveal${specialist.isInView ? ' is-visible' : ''}`}
+            >
+              <a
+                href="/services/seo"
+                className="specialist-card specialist-card--media"
+                onClick={(event) => handleSpecialistNav(event, '/services/seo')}
+              >
+                <div className="specialist-card__media">
+                  <img
+                    src="/visuals/service-seo.jpg"
+                    alt="3D ascending glass and obsidian prism steps with optical lens"
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                    className="specialist-card__img"
+                  />
+                </div>
+                <div className="specialist-card__pad">
+                  <div className="specialist-card__top">
+                    <span className="specialist-card__tag">Search Visibility / SEO</span>
+                    <ArrowUpRight className="specialist-card__arrow" />
+                  </div>
+
+                  <div>
+                    <h3 className="specialist-card__title">SEO Services</h3>
+                    <p className="specialist-card__desc">
+                      Technical, on-page, local SEO &amp; transparent reporting.
+                    </p>
+                  </div>
+
+                  <span className="specialist-card__cta">
+                    Explore SEO Services
+                    <ArrowUpRight />
+                  </span>
+                </div>
+              </a>
+            </SpotlightCard>
+
+            <SpotlightCard
+              dark
+              tilt={2.2}
+              className={`reveal${specialist.isInView ? ' is-visible' : ''}`}
+              style={{ ['--reveal-delay' as string]: '120ms' }}
+            >
+              <a
+                href="/services/graphic-design-branding"
+                className="specialist-card specialist-card--media"
+                onClick={(event) =>
+                  handleSpecialistNav(event, '/services/graphic-design-branding')
+                }
+              >
+                <div className="specialist-card__media">
+                  <img
+                    src="/visuals/service-branding.jpg"
+                    alt="3D geometric design sculpture with frosted glass swatch plates"
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                    className="specialist-card__img"
+                  />
+                </div>
+                <div className="specialist-card__pad">
+                  <div className="specialist-card__top">
+                    <span className="specialist-card__tag">Visual Identity / Design</span>
+                    <ArrowUpRight className="specialist-card__arrow" />
+                  </div>
+
+                  <div>
+                    <h3 className="specialist-card__title">
+                      Graphic Design &amp; Branding
+                    </h3>
+                    <p className="specialist-card__desc">
+                      Logos, identity systems, social visuals &amp; packaging.
+                    </p>
+                  </div>
+
+                  <span className="specialist-card__cta">
+                    Explore Branding Services
+                    <ArrowUpRight />
+                  </span>
+                </div>
+              </a>
+            </SpotlightCard>
+          </div>
+        </div>
+      </section>
+
       {/* Section 4: Why Our Services */}
       <section
         ref={why.ref}
@@ -333,25 +462,38 @@ export function ServicesPage({
             isInView={why.isInView}
           />
 
-          <div className="values__grid">
+          <div className="flip-grid flip-grid--4">
             {SERVICES_WHY_ITEMS.map((item, idx) => (
-              <article
+              <div
                 key={item.number}
-                className={`value-card reveal${why.isInView ? ' is-visible' : ''}`}
+                className={`reveal${why.isInView ? ' is-visible' : ''}`}
                 style={{ ['--reveal-delay' as string]: `${100 + idx * 75}ms` }}
               >
-                <div className="value-card__top">
-                  <span className="value-card__num">{item.number}.</span>
-                  <ValueIcon iconKey={item.iconKey} className="value-card__icon" />
-                </div>
-
-                <div>
-                  <h3 className="value-card__title">{item.title}</h3>
-                  <p className="value-card__desc about-philosophy__desc">
-                    {item.description}
-                  </p>
-                </div>
-              </article>
+                <FlipCard
+                  ariaLabel={`${item.number} ${item.title}`}
+                  frontHint="View approach"
+                  backHint="Return"
+                  front={
+                    <>
+                      <div className="flip-front__top">
+                        <span className="flip-front__num">{item.number}.</span>
+                        <ValueIcon iconKey={item.iconKey} className="value-card__icon" />
+                      </div>
+                      <div className="flip-front__spacer" />
+                      <h3 className="flip-front__title">{item.title}</h3>
+                    </>
+                  }
+                  back={
+                    <>
+                      <div className="flip-back__head">
+                        <span className="flip-back__tag">Approach / {item.number}</span>
+                      </div>
+                      <h3 className="flip-back__title">{item.title}</h3>
+                      <p className="flip-back__text">{item.description}</p>
+                    </>
+                  }
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -359,7 +501,6 @@ export function ServicesPage({
 
       {/* Section 5: How We Work */}
       <section
-        ref={process.ref}
         className="process"
         aria-labelledby="services-process-heading"
       >
@@ -368,40 +509,12 @@ export function ServicesPage({
             id="services-process-heading"
             eyebrow="How We Work"
             heading="From the first conversation to the final launch."
-            isInView={process.isInView}
+            lead="Select any stage to inspect its focus and flow."
           />
 
-          <ol className={`process__timeline${process.isInView ? ' is-visible' : ''}`}>
-            <span className="process__rail" aria-hidden="true">
-              <span className="process__rail-fill" />
-            </span>
+          <InteractiveTimeline steps={SERVICES_PROCESS_STEPS} label="Service delivery stages" />
 
-            {SERVICES_PROCESS_STEPS.map((step, idx) => (
-              <li
-                key={step.number}
-                className={`process-step reveal${process.isInView ? ' is-visible' : ''}`}
-                style={{
-                  ['--reveal-delay' as string]: `${120 + idx * 90}ms`,
-                  ['--step-delay' as string]: `${120 + idx * 90}ms`,
-                }}
-              >
-                <div className="process-step__node-row" aria-hidden="true">
-                  <span className="process-step__node" />
-                </div>
-
-                <div>
-                  <span className="process-step__num">{step.number}</span>
-                  <h3 className="process-step__title">{step.title}</h3>
-                  <p className="process-step__note">{step.note}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          <div
-            className={`services-process__action reveal${process.isInView ? ' is-visible' : ''}`}
-            style={{ ['--reveal-delay' as string]: '260ms' }}
-          >
+          <div className="services-process__action">
             <a
               href="#contact"
               className="btn btn--text"

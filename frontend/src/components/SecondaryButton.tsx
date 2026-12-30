@@ -1,4 +1,5 @@
-import type { MouseEventHandler, ReactNode } from 'react';
+import type { MouseEventHandler, ReactNode, RefObject } from 'react';
+import { useMagnetic } from '../hooks/useInteractiveMotion';
 import { ArrowDown, ArrowUpRight } from './Icons';
 
 interface SecondaryButtonProps {
@@ -11,6 +12,7 @@ interface SecondaryButtonProps {
   onClick?: MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
   type?: 'button' | 'submit' | 'reset';
   ariaLabel?: string;
+  magnetic?: boolean;
 }
 
 export function SecondaryButton({
@@ -23,15 +25,26 @@ export function SecondaryButton({
   onClick,
   type = 'button',
   ariaLabel,
+  magnetic = true,
 }: SecondaryButtonProps) {
+  const useMag = magnetic && variant !== 'text';
+  const magneticRef = useMagnetic<HTMLElement>(useMag ? 3.5 : 0);
   const variantClass = variant === 'text' ? 'btn--text' : 'btn--secondary';
-  const classes = className ? `btn ${variantClass} ${className}` : `btn ${variantClass}`;
+  const classes = [
+    'btn',
+    variantClass,
+    useMag ? 'btn--magnetic' : '',
+    className ?? '',
+  ]
+    .filter(Boolean)
+    .join(' ');
   const iconNode =
     icon === 'ne' ? <ArrowUpRight /> : icon === 'down' ? <ArrowDown /> : null;
 
   if (href) {
     return (
       <a
+        ref={magneticRef as RefObject<HTMLAnchorElement>}
         href={href}
         className={classes}
         aria-label={ariaLabel}
@@ -39,7 +52,7 @@ export function SecondaryButton({
         rel={external ? 'noopener noreferrer' : undefined}
         onClick={onClick}
       >
-        {children}
+        <span className="btn__label">{children}</span>
         {iconNode}
       </a>
     );
@@ -47,12 +60,13 @@ export function SecondaryButton({
 
   return (
     <button
+      ref={magneticRef as RefObject<HTMLButtonElement>}
       type={type}
       className={classes}
       aria-label={ariaLabel}
       onClick={onClick}
     >
-      {children}
+      <span className="btn__label">{children}</span>
       {iconNode}
     </button>
   );

@@ -1,52 +1,73 @@
-import { HeroGraphic } from './HeroGraphic';
+import { AnimatedHeading } from './AnimatedHeading';
+import { InteractivePlate } from './InteractivePlate';
 import { PrimaryButton } from './PrimaryButton';
 import { SecondaryButton } from './SecondaryButton';
 
 const HEADLINE_LINES = [
-  { text: 'We build digital', accent: false, delay: '160ms' },
-  { text: 'experiences that', accent: false, delay: '260ms' },
-  { text: 'move businesses', accent: false, delay: '360ms' },
-  { text: 'forward.', accent: true, delay: '460ms' },
+  'We build digital',
+  'experiences that',
+  'move businesses',
+  'forward.',
 ] as const;
+
+const DISCIPLINES = ['Web', 'Apps', 'AI', 'SEO', 'Branding'] as const;
 
 export function Hero() {
   return (
-    <section id="home" className="hero" aria-labelledby="hero-heading">
+    <section id="home" className="hero hero--enhanced" aria-labelledby="hero-heading">
       <div className="container hero__grid">
         <div className="hero__content">
           <p className="eyebrow eyebrow--accent hero__eyebrow">
-            Independent Digital Technology &amp; Creative Solutions
+            Digital Technology &amp; Creative Studio
           </p>
 
-          <h1 id="hero-heading" className="hero__title">
-            {HEADLINE_LINES.map((line) => (
-              <span key={line.text} className="hero__line">
-                <span
-                  className={`hero__line-inner${line.accent ? ' hero__accent' : ''}`}
-                  style={{ ['--line-delay' as string]: line.delay }}
-                >
-                  {line.text}
-                </span>
-              </span>
+          <AnimatedHeading
+            id="hero-heading"
+            className="hero__title"
+            lines={HEADLINE_LINES}
+            accentIndex={3}
+            baseDelayMs={150}
+            staggerMs={100}
+          />
+
+          <ul className="hero-disciplines" aria-label="Core capabilities">
+            {DISCIPLINES.map((label) => (
+              <li key={label} className="hero-discipline">
+                <span className="hero-discipline__dot" aria-hidden="true" />
+                <span>{label}</span>
+              </li>
             ))}
-          </h1>
-
-          <p className="hero__subtitle">
-            From thoughtfully designed websites and powerful applications to
-            intelligent automation, we turn ambitious ideas into meaningful
-            digital solutions.
-          </p>
+          </ul>
 
           <div className="hero__actions">
             <PrimaryButton href="#contact">Start a Project</PrimaryButton>
             <SecondaryButton href="#services" icon="down">
-              Explore What We Do
+              Explore Services
             </SecondaryButton>
           </div>
         </div>
 
         <div className="hero__visual">
-          <HeroGraphic />
+          <InteractivePlate tilt={3.2} parallax={7}>
+            <div className="hero-sculpture">
+              <img
+                src="/visuals/hero-sculpture.jpg"
+                alt="Minimalist obsidian, brushed titanium, and optical glass geometric sculpture representing ARJUNA 00AM precision engineering"
+                width={1024}
+                height={1024}
+                fetchPriority="high"
+                decoding="sync"
+                className="hero-sculpture__img"
+              />
+              <div className="hero-sculpture__bar">
+                <span>
+                  <span className="hero-sculpture__dot" aria-hidden="true" />
+                  ARJUNA 00AM
+                </span>
+                <span>DREAM · CODE · CREATE</span>
+              </div>
+            </div>
+          </InteractivePlate>
         </div>
       </div>
 

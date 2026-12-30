@@ -1,7 +1,10 @@
 import type { MouseEvent } from 'react';
 import { ContactCTA } from '../components/ContactCTA';
 import { FaqAccordion } from '../components/FaqAccordion';
-import { IndustryIcon } from '../components/Icons';
+import { FlipCard } from '../components/FlipCard';
+import { ArrowUpRight, IndustryIcon } from '../components/Icons';
+import { InteractivePlate } from '../components/InteractivePlate';
+import { InteractiveTimeline } from '../components/InteractiveTimeline';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { SecondaryButton } from '../components/SecondaryButton';
 import { SectionHeading } from '../components/SectionHeading';
@@ -100,7 +103,6 @@ export function WebDevelopmentPage({
   const intro = useInView<HTMLElement>({ threshold: 0.14 });
   const offerings = useInView<HTMLElement>({ threshold: 0.1 });
   const principles = useInView<HTMLElement>({ threshold: 0.1 });
-  const process = useInView<HTMLElement>({ threshold: 0.12 });
   const tech = useInView<HTMLElement>({ threshold: 0.12 });
   const industries = useInView<HTMLElement>({ threshold: 0.12 });
   const expectations = useInView<HTMLElement>({ threshold: 0.12 });
@@ -182,90 +184,25 @@ export function WebDevelopmentPage({
             </div>
           </div>
 
-          {/* Original abstract responsive web architecture SVG */}
-          <div className="web-hero__visual" aria-hidden="true">
-            <div className="web-plate">
-              <svg viewBox="0 0 420 380" fill="none" className="web-plate__svg">
-                {/* Architectural grid backing */}
-                <g stroke="#EAEAEA" strokeWidth="0.8">
-                  <line x1="105" y1="0" x2="105" y2="380" />
-                  <line x1="210" y1="0" x2="210" y2="380" />
-                  <line x1="315" y1="0" x2="315" y2="380" />
-                  <line x1="0" y1="95" x2="420" y2="95" />
-                  <line x1="0" y1="190" x2="420" y2="190" />
-                  <line x1="0" y1="285" x2="420" y2="285" />
-                </g>
-
-                {/* Desktop frame */}
-                <rect
-                  x="34"
-                  y="56"
-                  width="278"
-                  height="194"
-                  stroke="#171717"
-                  strokeWidth="1.35"
-                  fill="#FFFFFF"
-                  pathLength={1}
-                  className="hero-plate__stroke"
-                  style={{ ['--draw-delay' as string]: '280ms' }}
+          {/* Realistic 3D web architecture visual */}
+          <div className="web-hero__visual">
+            <InteractivePlate tilt={3.2} parallax={7}>
+              <div className="studio-plate">
+                <img
+                  src="/visuals/service-web.jpg"
+                  alt="3D floating frosted-glass modular web architecture layers with cobalt accent"
+                  width={1200}
+                  height={900}
+                  fetchPriority="high"
+                  decoding="sync"
+                  className="studio-plate__img"
                 />
-                <line x1="34" y1="84" x2="312" y2="84" stroke="#D4D4D0" strokeWidth="0.95" />
-                <g className="hero-plate__fade" style={{ ['--fade-delay' as string]: '620ms' }}>
-                  <circle cx="50" cy="70" r="2.8" fill="#171717" />
-                  <circle cx="62" cy="70" r="2.8" stroke="#171717" strokeOpacity="0.35" strokeWidth="0.9" />
-                  <circle cx="74" cy="70" r="2.8" stroke="#171717" strokeOpacity="0.35" strokeWidth="0.9" />
-                  <line x1="226" y1="70" x2="294" y2="70" stroke="#315EFB" strokeWidth="1.5" />
-
-                  <rect x="52" y="106" width="128" height="10" stroke="#171717" strokeWidth="1" />
-                  <rect x="52" y="124" width="96" height="8" stroke="#171717" strokeOpacity="0.4" strokeWidth="0.9" />
-                  <line x1="52" y1="152" x2="176" y2="152" stroke="#D4D4D0" strokeWidth="1" />
-                  <line x1="52" y1="164" x2="154" y2="164" stroke="#D4D4D0" strokeWidth="1" />
-                  <rect x="52" y="186" width="52" height="16" stroke="#315EFB" strokeWidth="1.25" />
-
-                  <rect x="200" y="106" width="94" height="96" stroke="#D4D4D0" strokeWidth="1" strokeDasharray="3 4" />
-                  <circle cx="247" cy="154" r="28" stroke="#171717" strokeOpacity="0.3" strokeWidth="1" />
-                  <circle cx="247" cy="154" r="3.5" fill="#315EFB" />
-                </g>
-
-                {/* Overlapping Tablet / Mobile responsive frames */}
-                <rect
-                  x="270"
-                  y="148"
-                  width="116"
-                  height="168"
-                  stroke="#171717"
-                  strokeWidth="1.3"
-                  fill="#FFFFFF"
-                  pathLength={1}
-                  className="hero-plate__stroke"
-                  style={{ ['--draw-delay' as string]: '480ms' }}
-                />
-                <g className="hero-plate__fade" style={{ ['--fade-delay' as string]: '760ms' }}>
-                  <line x1="308" y1="162" x2="348" y2="162" stroke="#171717" strokeOpacity="0.35" strokeWidth="1" />
-                  <rect x="286" y="180" width="84" height="36" stroke="#D4D4D0" strokeWidth="1" />
-                  <line x1="286" y1="232" x2="370" y2="232" stroke="#171717" strokeWidth="1" />
-                  <line x1="286" y1="244" x2="348" y2="244" stroke="#D4D4D0" strokeWidth="1" />
-                  <rect x="286" y="264" width="42" height="14" stroke="#315EFB" strokeWidth="1.25" />
-                  <circle cx="328" cy="298" r="3" fill="#315EFB" />
-                </g>
-
-                {/* Interconnecting responsive axis */}
-                <path
-                  d="M84 250V298H270"
-                  stroke="#315EFB"
-                  strokeWidth="1.4"
-                  pathLength={1}
-                  className="hero-plate__accent-stroke"
-                />
-                <g className="hero-plate__fade" style={{ ['--fade-delay' as string]: '880ms' }}>
-                  <circle cx="84" cy="250" r="3.5" fill="#315EFB" />
-                  <circle cx="270" cy="298" r="3.5" fill="#315EFB" />
-                  <text x="34" y="38" className="hero-plate__label">DESKTOP / 1440</text>
-                  <text x="386" y="340" textAnchor="end" className="hero-plate__label">RESPONSIVE / 360+</text>
-                  <text x="34" y="340" className="hero-plate__label">WEB ARCHITECTURE</text>
-                </g>
-              </svg>
-            </div>
+                <div className="studio-plate__meta">
+                  <span>01 / WEB ARCHITECTURE</span>
+                  <span>RESPONSIVE · 360–1920+</span>
+                </div>
+              </div>
+            </InteractivePlate>
           </div>
         </div>
 
@@ -351,28 +288,62 @@ export function WebDevelopmentPage({
             id="web-offerings-heading"
             eyebrow="Our Web Development Capabilities"
             heading="Different websites. Different business needs."
+            lead="Hover or tap each card to explore scope focus and enquire directly."
             isInView={offerings.isInView}
           />
 
-          <div className="values__grid">
+          <div className="flip-grid flip-grid--3">
             {WEB_OFFERINGS.map((item, idx) => (
-              <article
+              <div
                 key={item.number}
-                className={`value-card web-offering-card reveal${offerings.isInView ? ' is-visible' : ''}`}
+                className={`reveal${offerings.isInView ? ' is-visible' : ''}`}
                 style={{ ['--reveal-delay' as string]: `${80 + idx * 60}ms` }}
               >
-                <div className="value-card__top">
-                  <span className="value-card__num">{item.number}.</span>
-                  <OfferingIcon iconKey={item.iconKey} />
-                </div>
-
-                <div>
-                  <h3 className="value-card__title">{item.title}</h3>
-                  <p className="value-card__desc about-philosophy__desc">
-                    {item.description}
-                  </p>
-                </div>
-              </article>
+                <FlipCard
+                  ariaLabel={`${item.number} ${item.title}`}
+                  frontHint="View details"
+                  backHint="Return"
+                  front={
+                    <>
+                      <div className="flip-front__top">
+                        <span className="flip-front__num">{item.number}.</span>
+                        <OfferingIcon iconKey={item.iconKey} />
+                      </div>
+                      <div className="flip-front__spacer" />
+                      <div>
+                        <h3 className="flip-front__title">{item.title}</h3>
+                        <p className="flip-front__desc">{item.description}</p>
+                      </div>
+                    </>
+                  }
+                  back={
+                    <>
+                      <div className="flip-back__head">
+                        <span className="flip-back__tag">Web Capability / {item.number}</span>
+                      </div>
+                      <h3 className="flip-back__title">{item.title}</h3>
+                      <p className="flip-back__text">{item.description}</p>
+                      <a
+                        href="#contact"
+                        className="flip-back__cta"
+                        onClick={() =>
+                          onSelectService({
+                            id: 'web-development',
+                            number: '01',
+                            title: 'WEB DEVELOPMENT',
+                            label: item.title,
+                            description: item.description,
+                            plannedRoute: '/services/web-development',
+                          })
+                        }
+                      >
+                        <span>Discuss this solution</span>
+                        <ArrowUpRight />
+                      </a>
+                    </>
+                  }
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -410,7 +381,6 @@ export function WebDevelopmentPage({
 
       {/* Section 5: Our Development Process */}
       <section
-        ref={process.ref}
         className="process"
         aria-labelledby="web-process-heading"
       >
@@ -419,35 +389,10 @@ export function WebDevelopmentPage({
             id="web-process-heading"
             eyebrow="Our Development Process"
             heading="From your first idea to a live website."
-            isInView={process.isInView}
+            lead="Select any stage to step through our development workflow."
           />
 
-          <ol className={`process__timeline${process.isInView ? ' is-visible' : ''}`}>
-            <span className="process__rail" aria-hidden="true">
-              <span className="process__rail-fill" />
-            </span>
-
-            {WEB_PROCESS_STEPS.map((step, idx) => (
-              <li
-                key={step.number}
-                className={`process-step reveal${process.isInView ? ' is-visible' : ''}`}
-                style={{
-                  ['--reveal-delay' as string]: `${120 + idx * 90}ms`,
-                  ['--step-delay' as string]: `${120 + idx * 90}ms`,
-                }}
-              >
-                <div className="process-step__node-row" aria-hidden="true">
-                  <span className="process-step__node" />
-                </div>
-
-                <div>
-                  <span className="process-step__num">{step.number}</span>
-                  <h3 className="process-step__title">{step.title}</h3>
-                  <p className="process-step__note">{step.note}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <InteractiveTimeline steps={WEB_PROCESS_STEPS} label="Web development stages" />
         </div>
       </section>
 

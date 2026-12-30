@@ -1,10 +1,14 @@
 import type { MouseEvent } from 'react';
 import { ContactCTA } from '../components/ContactCTA';
 import { FaqAccordion } from '../components/FaqAccordion';
+import { FlipCard } from '../components/FlipCard';
 import { ArrowUpRight, ValueIcon } from '../components/Icons';
+import { InteractivePlate } from '../components/InteractivePlate';
+import { InteractiveTimeline } from '../components/InteractiveTimeline';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { SecondaryButton } from '../components/SecondaryButton';
 import { SectionHeading } from '../components/SectionHeading';
+import { SpotlightCard } from '../components/SpotlightCard';
 import {
   APP_AUDIENCES,
   APP_EXPECTATIONS,
@@ -54,7 +58,6 @@ export function ApplicationDevelopmentPage({
   const intro = useInView<HTMLElement>({ threshold: 0.14 });
   const offerings = useInView<HTMLElement>({ threshold: 0.08 });
   const features = useInView<HTMLElement>({ threshold: 0.1 });
-  const process = useInView<HTMLElement>({ threshold: 0.12 });
   const tech = useInView<HTMLElement>({ threshold: 0.12 });
   const audiences = useInView<HTMLElement>({ threshold: 0.12 });
   const why = useInView<HTMLElement>({ threshold: 0.12 });
@@ -149,7 +152,8 @@ export function ApplicationDevelopmentPage({
 
           {/* Original abstract Application Ecosystem SVG composition */}
           <div className="web-hero__visual" aria-hidden="true">
-            <div className="web-plate">
+            <InteractivePlate tilt={3.2} parallax={7}>
+              <div className="web-plate">
               <svg viewBox="0 0 420 400" fill="none" className="web-plate__svg">
                 {/* Drafting grid */}
                 <g stroke="#EAEAEA" strokeWidth="0.8">
@@ -264,7 +268,8 @@ export function ApplicationDevelopmentPage({
                   <text x="378" y="366" textAnchor="end" className="hero-plate__label">ANDROID / CUSTOM</text>
                 </g>
               </svg>
-            </div>
+              </div>
+            </InteractivePlate>
           </div>
         </div>
 
@@ -401,18 +406,20 @@ export function ApplicationDevelopmentPage({
             isInView={features.isInView}
           />
 
-          <ul className="app-features__grid">
+          <ul className="flip-grid flip-grid--4">
             {APP_FEATURES.map((feat, idx) => (
               <li
                 key={feat.number}
-                className={`app-feature-cell reveal${features.isInView ? ' is-visible' : ''}`}
+                className={`reveal${features.isInView ? ' is-visible' : ''}`}
                 style={{ ['--reveal-delay' as string]: `${60 + idx * 45}ms` }}
               >
-                <span className="app-feature-cell__num tabular">
-                  {feat.number}
-                </span>
-                <h3 className="app-feature-cell__title">{feat.title}</h3>
-                <p className="app-feature-cell__desc">{feat.description}</p>
+                <SpotlightCard tilt={2} className="app-feature-cell" style={{ height: '100%' }}>
+                  <span className="app-feature-cell__num tabular">
+                    {feat.number}
+                  </span>
+                  <h3 className="app-feature-cell__title">{feat.title}</h3>
+                  <p className="app-feature-cell__desc">{feat.description}</p>
+                </SpotlightCard>
               </li>
             ))}
           </ul>
@@ -421,7 +428,6 @@ export function ApplicationDevelopmentPage({
 
       {/* Section 5: Process Timeline */}
       <section
-        ref={process.ref}
         className="process"
         aria-labelledby="app-process-heading"
       >
@@ -430,35 +436,10 @@ export function ApplicationDevelopmentPage({
             id="app-process-heading"
             eyebrow="Our Application Development Process"
             heading="From concept to a working application."
-            isInView={process.isInView}
+            lead="Explore each stage of how we plan, design, build and ship applications."
           />
 
-          <ol className={`process__timeline${process.isInView ? ' is-visible' : ''}`}>
-            <span className="process__rail" aria-hidden="true">
-              <span className="process__rail-fill" />
-            </span>
-
-            {APP_PROCESS_STEPS.map((step, idx) => (
-              <li
-                key={step.number}
-                className={`process-step reveal${process.isInView ? ' is-visible' : ''}`}
-                style={{
-                  ['--reveal-delay' as string]: `${120 + idx * 90}ms`,
-                  ['--step-delay' as string]: `${120 + idx * 90}ms`,
-                }}
-              >
-                <div className="process-step__node-row" aria-hidden="true">
-                  <span className="process-step__node" />
-                </div>
-
-                <div>
-                  <span className="process-step__num">{step.number}</span>
-                  <h3 className="process-step__title">{step.title}</h3>
-                  <p className="process-step__note">{step.note}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <InteractiveTimeline steps={APP_PROCESS_STEPS} label="Application development stages" />
         </div>
       </section>
 
@@ -565,25 +546,38 @@ export function ApplicationDevelopmentPage({
             isInView={why.isInView}
           />
 
-          <div className="values__grid">
+          <div className="flip-grid flip-grid--4">
             {APP_WHY_ITEMS.map((item, idx) => (
-              <article
+              <div
                 key={item.number}
-                className={`value-card reveal${why.isInView ? ' is-visible' : ''}`}
+                className={`reveal${why.isInView ? ' is-visible' : ''}`}
                 style={{ ['--reveal-delay' as string]: `${100 + idx * 75}ms` }}
               >
-                <div className="value-card__top">
-                  <span className="value-card__num">{item.number}.</span>
-                  <ValueIcon iconKey={item.iconKey} className="value-card__icon" />
-                </div>
-
-                <div>
-                  <h3 className="value-card__title">{item.title}</h3>
-                  <p className="value-card__desc about-philosophy__desc">
-                    {item.description}
-                  </p>
-                </div>
-              </article>
+                <FlipCard
+                  ariaLabel={`${item.number} ${item.title}`}
+                  frontHint="View focus"
+                  backHint="Return"
+                  front={
+                    <>
+                      <div className="flip-front__top">
+                        <span className="flip-front__num">{item.number}.</span>
+                        <ValueIcon iconKey={item.iconKey} className="value-card__icon" />
+                      </div>
+                      <div className="flip-front__spacer" />
+                      <h3 className="flip-front__title">{item.title}</h3>
+                    </>
+                  }
+                  back={
+                    <>
+                      <div className="flip-back__head">
+                        <span className="flip-back__tag">Why Us / {item.number}</span>
+                      </div>
+                      <h3 className="flip-back__title">{item.title}</h3>
+                      <p className="flip-back__text">{item.description}</p>
+                    </>
+                  }
+                />
+              </div>
             ))}
           </div>
         </div>

@@ -128,6 +128,54 @@ export function CheckIcon({ className }: IconProps) {
   );
 }
 
+export function ChevronDownIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M2.5 4.5L6 8L9.5 4.5"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="square"
+      />
+    </svg>
+  );
+}
+
+export function FlipCueIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M13 6.5A5.2 5.2 0 0 0 3.7 4.8L2.5 6.2"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="square"
+      />
+      <path d="M2.5 3.2V6.3H5.6" stroke="currentColor" strokeWidth="1.25" strokeLinecap="square" />
+      <path
+        d="M3 9.5A5.2 5.2 0 0 0 12.3 11.2L13.5 9.8"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="square"
+      />
+      <path d="M13.5 12.8V9.7H10.4" stroke="currentColor" strokeWidth="1.25" strokeLinecap="square" />
+    </svg>
+  );
+}
+
 export function ValueIcon({
   iconKey,
   className,

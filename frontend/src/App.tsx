@@ -1,4 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { BackToTop } from './components/BackToTop';
+import { BrandIdentitySection } from './components/BrandIdentitySection';
+import { BrandIntro } from './components/BrandIntro';
+import { BrandLoader } from './components/BrandLoader';
 import { BrandStatement } from './components/BrandStatement';
 import { ContactCTA } from './components/ContactCTA';
 import { Footer } from './components/Footer';
@@ -8,6 +12,7 @@ import { Industries } from './components/Industries';
 import { Navbar } from './components/Navbar';
 import { PageTransition } from './components/PageTransition';
 import { Process } from './components/Process';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { SelectedWork } from './components/SelectedWork';
 import { Services } from './components/Services';
 import { WhyArjuna } from './components/WhyArjuna';
@@ -25,12 +30,23 @@ import { ServicesPage } from './pages/ServicesPage';
 import { WebDevelopmentPage } from './pages/WebDevelopmentPage';
 
 const HOME_SECTION_IDS = ['home', 'about', 'services', 'work', 'contact'];
+const ROUTE_LOADER_HOLD_MS = 460;
+const ROUTE_LOADER_EXIT_MS = 260;
 
 export function App() {
   const { route, navigate } = useRouter();
   const { isScrolled, activeId: scrollActiveId } = useScrollState(HOME_SECTION_IDS);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
+  const [showIntro, setShowIntro] = useState<boolean>(true);
+
+  // Reusable branded route loader state (only triggered on genuine cross-route changes)
+  const [loaderPhase, setLoaderPhase] = useState<'idle' | 'active' | 'exiting'>('idle');
+  const prevRouteRef = useRef(route);
+  const loaderTimersRef = useRef<{ hold: number | null; exit: number | null }>({
+    hold: null,
+    exit: null,
+  });
 
   const activeId =
     route === '/about'
@@ -47,6 +63,42 @@ export function App() {
               route === '/services/graphic-design-branding'
             ? 'services'
             : scrollActiveId;
+
+  useEffect(() => {
+    const prevRoute = prevRouteRef.current;
+    prevRouteRef.current = route;
+
+    if (prevRoute === route) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || showIntro) return;
+
+    if (loaderTimersRef.current.hold !== null) {
+      window.clearTimeout(loaderTimersRef.current.hold);
+    }
+    if (loaderTimersRef.current.exit !== null) {
+      window.clearTimeout(loaderTimersRef.current.exit);
+    }
+
+    setLoaderPhase('active');
+
+    loaderTimersRef.current.hold = window.setTimeout(() => {
+      setLoaderPhase('exiting');
+      loaderTimersRef.current.exit = window.setTimeout(() => {
+        setLoaderPhase('idle');
+      }, ROUTE_LOADER_EXIT_MS);
+    }, ROUTE_LOADER_HOLD_MS);
+  }, [route, showIntro]);
+
+  useEffect(() => {
+    const timers = loaderTimersRef.current;
+    return () => {
+      if (timers.hold !== null) window.clearTimeout(timers.hold);
+      if (timers.exit !== null) window.clearTimeout(timers.exit);
+    };
+  }, []);
 
   useEffect(() => {
     const meta =
@@ -115,11 +167,24 @@ export function App() {
     setSelectedService(null);
   }, []);
 
+  const handleIntroComplete = useCallback(() => {
+    setShowIntro(false);
+  }, []);
+
   return (
     <>
+      {showIntro && <BrandIntro onComplete={handleIntroComplete} />}
+
+      <BrandLoader
+        active={loaderPhase === 'active'}
+        exiting={loaderPhase === 'exiting'}
+      />
+
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
+
+      <ScrollProgressBar />
 
       <Navbar
         isScrolled={isScrolled}
@@ -193,11 +258,12 @@ export function App() {
                 onSelectService={handleSelectService}
                 onNavigate={navigate}
               />
-              <SelectedWork />
+              <SelectedWork onNavigate={navigate} />
               <WhyArjuna />
               <Industries />
               <Process />
               <Founder />
+              <BrandIdentitySection />
               <ContactCTA
                 selectedService={selectedService}
                 onClearService={handleClearService}
@@ -208,6 +274,8 @@ export function App() {
       </main>
 
       <Footer onNavigate={navigate} />
+
+      <BackToTop />
     </>
   );
 }

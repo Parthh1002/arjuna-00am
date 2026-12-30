@@ -5,6 +5,7 @@ import {
   buildWhatsAppHref,
   type ServiceItem,
 } from '../data/brand';
+import { usePointerSurface } from '../hooks/useInteractiveMotion';
 import { useInView } from '../hooks/useInView';
 import { CheckIcon, CloseIcon, CopyIcon } from './Icons';
 import { PrimaryButton } from './PrimaryButton';
@@ -38,7 +39,13 @@ export function FinalCta({
   secondaryCtaExternal = false,
 }: FinalCtaProps) {
   const { ref, isInView } = useInView<HTMLElement>({ threshold: 0.16 });
+  const spotRef = usePointerSurface<HTMLElement>();
   const [copied, setCopied] = useState(false);
+
+  const setSectionRef = (node: HTMLElement | null) => {
+    ref.current = node;
+    spotRef.current = node;
+  };
 
   useEffect(() => {
     if (!copied) return;
@@ -69,7 +76,7 @@ export function FinalCta({
   return (
     <section
       id="contact"
-      ref={ref}
+      ref={setSectionRef}
       className={`cta-dark${isInView ? ' is-visible' : ''}`}
       aria-labelledby="cta-heading"
     >

@@ -1,12 +1,34 @@
+import type { MouseEvent } from 'react';
 import { SELECTED_PROJECTS } from '../data/projects';
 import { useInView } from '../hooks/useInView';
 import { PrimaryButton } from './PrimaryButton';
 import { SecondaryButton } from './SecondaryButton';
 import { SectionHeading } from './SectionHeading';
+import { SpotlightCard } from './SpotlightCard';
 
-export function SelectedWork() {
+interface SelectedWorkProps {
+  onNavigate?: (href: string) => void;
+}
+
+export function SelectedWork({ onNavigate }: SelectedWorkProps = {}) {
   const { ref, isInView } = useInView<HTMLElement>({ threshold: 0.14 });
   const hasProjects = SELECTED_PROJECTS.length > 0;
+
+  const handleCapabilitiesClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      !onNavigate ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    event.preventDefault();
+    onNavigate('/capabilities');
+  };
 
   return (
     <section
@@ -48,15 +70,11 @@ export function SelectedWork() {
             ))}
           </div>
         ) : (
-          <div
+          <SpotlightCard
+            tilt={1.6}
             className={`work-frame reveal${isInView ? ' is-visible' : ''}`}
             style={{ ['--reveal-delay' as string]: '120ms' }}
           >
-            <span className="work-frame__corner work-frame__corner--tl" aria-hidden="true" />
-            <span className="work-frame__corner work-frame__corner--tr" aria-hidden="true" />
-            <span className="work-frame__corner work-frame__corner--bl" aria-hidden="true" />
-            <span className="work-frame__corner work-frame__corner--br" aria-hidden="true" />
-
             <svg
               className="work-frame__bg-svg"
               viewBox="0 0 320 320"
@@ -70,7 +88,7 @@ export function SelectedWork() {
 
             <div className="work-frame__meta">
               <span className="work-frame__status">
-                <span className="work-frame__dot" aria-hidden="true" />
+                <span className="work-frame__dot hero-plate__pulse" aria-hidden="true" />
                 Portfolio Archive — In Progress
               </span>
               <span>Index 00 / Verified Releases Only</span>
@@ -92,9 +110,18 @@ export function SelectedWork() {
 
               <div className="work-frame__action">
                 <PrimaryButton href="#contact">Discuss Your Project</PrimaryButton>
+                <SecondaryButton
+                  href="/capabilities"
+                  variant="text"
+                  onClick={(event) =>
+                    handleCapabilitiesClick(event as MouseEvent<HTMLAnchorElement>)
+                  }
+                >
+                  Explore Capabilities
+                </SecondaryButton>
               </div>
             </div>
-          </div>
+          </SpotlightCard>
         )}
       </div>
     </section>

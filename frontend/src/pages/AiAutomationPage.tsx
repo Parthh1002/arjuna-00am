@@ -1,8 +1,11 @@
 import type { MouseEvent } from 'react';
-import { AiHeroPlate, AiOfferingPlate } from '../components/AiVisuals';
+import { AiOfferingPlate } from '../components/AiVisuals';
 import { ContactCTA } from '../components/ContactCTA';
 import { FaqAccordion } from '../components/FaqAccordion';
+import { FlipCard } from '../components/FlipCard';
 import { ArrowUpRight, ValueIcon } from '../components/Icons';
+import { InteractivePlate } from '../components/InteractivePlate';
+import { InteractiveTimeline } from '../components/InteractiveTimeline';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { SecondaryButton } from '../components/SecondaryButton';
 import { SectionHeading } from '../components/SectionHeading';
@@ -55,7 +58,6 @@ export function AiAutomationPage({
 }: AiAutomationPageProps) {
   const intro = useInView<HTMLElement>({ threshold: 0.14 });
   const help = useInView<HTMLElement>({ threshold: 0.1 });
-  const process = useInView<HTMLElement>({ threshold: 0.12 });
   const tech = useInView<HTMLElement>({ threshold: 0.1 });
   const audiences = useInView<HTMLElement>({ threshold: 0.12 });
   const responsible = useInView<HTMLElement>({ threshold: 0.12 });
@@ -149,7 +151,23 @@ export function AiAutomationPage({
           </div>
 
           <div className="web-hero__visual">
-            <AiHeroPlate />
+            <InteractivePlate dark tilt={3.4} parallax={8}>
+              <div className="studio-plate studio-plate--dark">
+                <img
+                  src="/visuals/service-ai.jpg"
+                  alt="3D crystalline AI neural core suspended in anodized orbital rings with cobalt optical links"
+                  width={1200}
+                  height={900}
+                  fetchPriority="high"
+                  decoding="sync"
+                  className="studio-plate__img"
+                />
+                <div className="studio-plate__meta">
+                  <span>03 / AI &amp; AUTOMATION</span>
+                  <span>ORCHESTRATION CORE</span>
+                </div>
+              </div>
+            </InteractivePlate>
           </div>
         </div>
 
@@ -284,7 +302,6 @@ export function AiAutomationPage({
 
       {/* 5. Our AI Development Process */}
       <section
-        ref={process.ref}
         className="process"
         aria-labelledby="ai-process-heading"
       >
@@ -293,35 +310,10 @@ export function AiAutomationPage({
             id="ai-process-heading"
             eyebrow="Our AI Development Process"
             heading="From identifying a problem to building an intelligent solution."
-            isInView={process.isInView}
+            lead="Step through how we identify, validate and deploy practical AI workflows."
           />
 
-          <ol className={`process__timeline${process.isInView ? ' is-visible' : ''}`}>
-            <span className="process__rail" aria-hidden="true">
-              <span className="process__rail-fill" />
-            </span>
-
-            {AI_PROCESS_STEPS.map((step, idx) => (
-              <li
-                key={step.number}
-                className={`process-step reveal${process.isInView ? ' is-visible' : ''}`}
-                style={{
-                  ['--reveal-delay' as string]: `${120 + idx * 85}ms`,
-                  ['--step-delay' as string]: `${120 + idx * 85}ms`,
-                }}
-              >
-                <div className="process-step__node-row" aria-hidden="true">
-                  <span className="process-step__node" />
-                </div>
-
-                <div>
-                  <span className="process-step__num">{step.number}</span>
-                  <h3 className="process-step__title">{step.title}</h3>
-                  <p className="process-step__note">{step.note}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <InteractiveTimeline steps={AI_PROCESS_STEPS} label="AI development stages" />
         </div>
       </section>
 
@@ -427,25 +419,39 @@ export function AiAutomationPage({
             isInView={responsible.isInView}
           />
 
-          <div className="values__grid">
+          <div className="flip-grid flip-grid--4">
             {RESPONSIBLE_AI_ITEMS.map((item, idx) => (
-              <article
+              <div
                 key={item.number}
-                className={`value-card reveal${responsible.isInView ? ' is-visible' : ''}`}
+                className={`reveal${responsible.isInView ? ' is-visible' : ''}`}
                 style={{ ['--reveal-delay' as string]: `${90 + idx * 65}ms` }}
               >
-                <div className="value-card__top">
-                  <span className="value-card__num">{item.number}.</span>
-                  <span className="ai-shield-dot" aria-hidden="true" />
-                </div>
-
-                <div>
-                  <h3 className="value-card__title">{item.title}</h3>
-                  <p className="value-card__desc about-philosophy__desc">
-                    {item.description}
-                  </p>
-                </div>
-              </article>
+                <FlipCard
+                  ariaLabel={`${item.number} ${item.title}`}
+                  frontHint="Read safeguard"
+                  backHint="Return"
+                  direction={idx % 2 === 0 ? 'horizontal' : 'vertical'}
+                  front={
+                    <>
+                      <div className="flip-front__top">
+                        <span className="flip-front__num">{item.number}.</span>
+                        <span className="ai-shield-dot" aria-hidden="true" />
+                      </div>
+                      <div className="flip-front__spacer" />
+                      <h3 className="flip-front__title">{item.title}</h3>
+                    </>
+                  }
+                  back={
+                    <>
+                      <div className="flip-back__head">
+                        <span className="flip-back__tag">Safeguard / {item.number}</span>
+                      </div>
+                      <h3 className="flip-back__title">{item.title}</h3>
+                      <p className="flip-back__text">{item.description}</p>
+                    </>
+                  }
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -701,7 +707,9 @@ function AiOfferingChapter({
           className={`division__visual reveal${isInView ? ' is-visible' : ''}`}
           style={{ ['--reveal-delay' as string]: '140ms' }}
         >
-          <AiOfferingPlate plateKey={offering.key} number={offering.number} />
+          <InteractivePlate tilt={2.8} parallax={6}>
+            <AiOfferingPlate plateKey={offering.key} number={offering.number} />
+          </InteractivePlate>
         </div>
       </div>
     </section>

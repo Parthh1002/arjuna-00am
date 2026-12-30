@@ -1,10 +1,14 @@
 import type { MouseEvent } from 'react';
 import { ContactCTA } from '../components/ContactCTA';
 import { FaqAccordion } from '../components/FaqAccordion';
+import { FlipCard } from '../components/FlipCard';
 import { ArrowUpRight, IndustryIcon } from '../components/Icons';
+import { InteractivePlate } from '../components/InteractivePlate';
+import { InteractiveTimeline } from '../components/InteractiveTimeline';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { SecondaryButton } from '../components/SecondaryButton';
 import { SectionHeading } from '../components/SectionHeading';
+import { SpotlightCard } from '../components/SpotlightCard';
 import { BRAND } from '../data/brand';
 import {
   CAPABILITIES_FAQS,
@@ -89,7 +93,6 @@ function CapabilityGlyph({ areaKey }: { areaKey: CapabilityArea['key'] }) {
 export function CapabilitiesPage({ onNavigate }: CapabilitiesPageProps) {
   const areas = useInView<HTMLElement>({ threshold: 0.08 });
   const philosophy = useInView<HTMLElement>({ threshold: 0.12 });
-  const process = useInView<HTMLElement>({ threshold: 0.12 });
   const tech = useInView<HTMLElement>({ threshold: 0.12 });
   const industries = useInView<HTMLElement>({ threshold: 0.12 });
   const why = useInView<HTMLElement>({ threshold: 0.1 });
@@ -185,7 +188,8 @@ export function CapabilitiesPage({ onNavigate }: CapabilitiesPageProps) {
 
           {/* Original abstract intersecting-disciplines SVG */}
           <div className="web-hero__visual" aria-hidden="true">
-            <div className="web-plate">
+            <InteractivePlate tilt={3.2} parallax={7}>
+              <div className="web-plate">
               <svg viewBox="0 0 420 400" fill="none" className="web-plate__svg">
                 <g stroke="#EAEAEA" strokeWidth="0.8">
                   <line x1="105" y1="0" x2="105" y2="400" />
@@ -245,7 +249,8 @@ export function CapabilitiesPage({ onNavigate }: CapabilitiesPageProps) {
                   </text>
                 </g>
               </svg>
-            </div>
+              </div>
+            </InteractivePlate>
           </div>
         </div>
 
@@ -280,31 +285,73 @@ export function CapabilitiesPage({ onNavigate }: CapabilitiesPageProps) {
             isInView={areas.isInView}
           />
 
-          <div className="contact-services__grid">
-            {CAPABILITY_AREAS.map((area, idx) => (
-              <a
-                key={area.number}
-                href={area.href}
-                className={`contact-tile reveal${areas.isInView ? ' is-visible' : ''}`}
-                style={{ ['--reveal-delay' as string]: `${60 + idx * 45}ms` }}
-                onClick={(event) => handleInternalLink(event, area.href)}
-              >
-                <div className="contact-tile__top">
-                  <div className="cap-tile__id">
-                    <span className="service-row__number">{area.number}.</span>
-                    <CapabilityGlyph areaKey={area.key} />
-                  </div>
-                  <span className="contact-tile__arrow" aria-hidden="true">
-                    <ArrowUpRight />
-                  </span>
-                </div>
+          <div className="cap-bento">
+            {[
+              ...CAPABILITY_AREAS.filter((a) => a.key === 'websites' || a.key === 'ai'),
+              ...CAPABILITY_AREAS.filter((a) => a.key === 'growth' || a.key === 'branding'),
+              ...CAPABILITY_AREAS.filter((a) => a.key === 'webapps' || a.key === 'mobile' || a.key === 'uiux'),
+            ].map((area, idx) => {
+              const isDark = area.key === 'ai';
+              const thumb =
+                area.key === 'websites'
+                  ? '/visuals/service-web.jpg'
+                  : area.key === 'ai'
+                    ? '/visuals/service-ai.jpg'
+                    : area.key === 'growth'
+                      ? '/visuals/service-seo.jpg'
+                      : area.key === 'branding'
+                        ? '/visuals/service-branding.jpg'
+                        : null;
+              const isMediaRow = thumb !== null;
 
-                <div>
-                  <h3 className="contact-tile__title">{area.title}</h3>
-                  <p className="contact-tile__desc">{area.description}</p>
+              return (
+                <div
+                  key={area.number}
+                  className={`cap-bento__item${isMediaRow ? ' cap-bento__item--featured' : ''} reveal${areas.isInView ? ' is-visible' : ''}`}
+                  style={{ ['--reveal-delay' as string]: `${60 + idx * 45}ms` }}
+                >
+                  <SpotlightCard
+                    dark={isDark}
+                    tilt={2.2}
+                    style={{ width: '100%', height: '100%' }}
+                  >
+                    <a
+                      href={area.href}
+                      className={`cap-bento__link${isDark ? ' cap-bento__link--dark' : ''}${thumb ? ' cap-bento__link--media' : ''}`}
+                      onClick={(event) => handleInternalLink(event, area.href)}
+                    >
+                      {thumb && (
+                        <img
+                          src={thumb}
+                          alt={`${area.title} 3D visual`}
+                          width={1200}
+                          height={675}
+                          loading="lazy"
+                          className="cap-bento__thumb"
+                        />
+                      )}
+
+                      <div className="cap-bento__pad">
+                        <div className="contact-tile__top">
+                          <div className="cap-tile__id">
+                            <span className="service-row__number">{area.number}.</span>
+                            <CapabilityGlyph areaKey={area.key} />
+                          </div>
+                          <span className="contact-tile__arrow" aria-hidden="true">
+                            <ArrowUpRight />
+                          </span>
+                        </div>
+
+                        <div>
+                          <h3 className="contact-tile__title">{area.title}</h3>
+                          <p className="contact-tile__desc">{area.description}</p>
+                        </div>
+                      </div>
+                    </a>
+                  </SpotlightCard>
                 </div>
-              </a>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -350,7 +397,6 @@ export function CapabilitiesPage({ onNavigate }: CapabilitiesPageProps) {
 
       {/* 4. Approach to Building Digital Solutions */}
       <section
-        ref={process.ref}
         className="process"
         aria-labelledby="cap-process-heading"
       >
@@ -359,35 +405,10 @@ export function CapabilitiesPage({ onNavigate }: CapabilitiesPageProps) {
             id="cap-process-heading"
             eyebrow="Our Approach"
             heading="A structured process for building digital solutions."
-            isInView={process.isInView}
+            lead="Interact with each stage to inspect how concepts move into dependable delivery."
           />
 
-          <ol className={`process__timeline${process.isInView ? ' is-visible' : ''}`}>
-            <span className="process__rail" aria-hidden="true">
-              <span className="process__rail-fill" />
-            </span>
-
-            {CAPABILITY_PROCESS.map((step, idx) => (
-              <li
-                key={step.number}
-                className={`process-step reveal${process.isInView ? ' is-visible' : ''}`}
-                style={{
-                  ['--reveal-delay' as string]: `${120 + idx * 85}ms`,
-                  ['--step-delay' as string]: `${120 + idx * 85}ms`,
-                }}
-              >
-                <div className="process-step__node-row" aria-hidden="true">
-                  <span className="process-step__node" />
-                </div>
-
-                <div>
-                  <span className="process-step__num">{step.number}</span>
-                  <h3 className="process-step__title">{step.title}</h3>
-                  <p className="process-step__note">{step.note}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <InteractiveTimeline steps={CAPABILITY_PROCESS} label="Capability approach stages" />
         </div>
       </section>
 
@@ -406,29 +427,51 @@ export function CapabilitiesPage({ onNavigate }: CapabilitiesPageProps) {
             isInView={tech.isInView}
           />
 
-          <div className="cap-tech__grid">
+          <div className="flip-grid flip-grid--4">
             {TECH_CAPABILITY_GROUPS.map((group, idx) => (
-              <article
+              <div
                 key={group.number}
-                className={`cap-tech__card reveal${tech.isInView ? ' is-visible' : ''}`}
+                className={`reveal${tech.isInView ? ' is-visible' : ''}`}
                 style={{ ['--reveal-delay' as string]: `${80 + idx * 60}ms` }}
               >
-                <div className="cap-tech__head">
-                  <span className="app-feature-cell__num tabular">
-                    {group.number}
-                  </span>
-                  <h3 className="cap-tech__title">{group.category}</h3>
-                </div>
-
-                <ul className="seo-card__list">
-                  {group.items.map((item) => (
-                    <li key={item} className="division__offering">
-                      <span className="division__offering-mark" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+                <FlipCard
+                  ariaLabel={`${group.number} ${group.category}`}
+                  frontHint="View toolkit"
+                  backHint="Return"
+                  direction={idx % 2 === 0 ? 'horizontal' : 'vertical'}
+                  front={
+                    <>
+                      <div className="flip-front__top">
+                        <span className="app-feature-cell__num tabular">
+                          {group.number}
+                        </span>
+                      </div>
+                      <div className="flip-front__spacer" />
+                      <div>
+                        <h3 className="flip-front__title">{group.category}</h3>
+                        <p className="flip-front__desc">
+                          {group.items.slice(0, 2).join(' · ')} &amp; more
+                        </p>
+                      </div>
+                    </>
+                  }
+                  back={
+                    <>
+                      <div className="flip-back__head">
+                        <span className="flip-back__tag">
+                          Discipline / {group.number}
+                        </span>
+                      </div>
+                      <h3 className="flip-back__title">{group.category}</h3>
+                      <ul className="flip-back__list">
+                        {group.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </>
+                  }
+                />
+              </div>
             ))}
           </div>
 
@@ -525,7 +568,7 @@ export function CapabilitiesPage({ onNavigate }: CapabilitiesPageProps) {
             isInView={engagement.isInView}
           />
 
-          <ol className="cap-engagement__grid">
+          <ol className="cap-engagement__grid cap-engagement__grid--connected">
             {ENGAGEMENT_STEPS.map((step, idx) => (
               <li
                 key={step.number}

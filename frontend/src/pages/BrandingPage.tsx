@@ -2,13 +2,15 @@ import type { MouseEvent } from 'react';
 import {
   BrandingAudienceIcon,
   BrandingCardGlyph,
-  BrandingHeroPlate,
   CreativeApplicationsGallery,
   KoraIdentityShowcase,
 } from '../components/BrandingVisuals';
 import { ContactCTA } from '../components/ContactCTA';
 import { FaqAccordion } from '../components/FaqAccordion';
+import { FlipCard } from '../components/FlipCard';
 import { ArrowUpRight } from '../components/Icons';
+import { InteractivePlate } from '../components/InteractivePlate';
+import { InteractiveTimeline } from '../components/InteractiveTimeline';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { SecondaryButton } from '../components/SecondaryButton';
 import { SectionHeading } from '../components/SectionHeading';
@@ -58,7 +60,6 @@ export function BrandingPage({
 }: BrandingPageProps) {
   const services = useInView<HTMLElement>({ threshold: 0.08 });
   const showcase = useInView<HTMLElement>({ threshold: 0.08 });
-  const process = useInView<HTMLElement>({ threshold: 0.12 });
   const philosophy = useInView<HTMLElement>({ threshold: 0.12 });
   const gallery = useInView<HTMLElement>({ threshold: 0.08 });
   const audiences = useInView<HTMLElement>({ threshold: 0.12 });
@@ -153,7 +154,23 @@ export function BrandingPage({
           </div>
 
           <div className="web-hero__visual">
-            <BrandingHeroPlate />
+            <InteractivePlate tilt={3.2} parallax={7}>
+              <div className="studio-plate">
+                <img
+                  src="/visuals/service-branding.jpg"
+                  alt="3D minimalist branding composition of anodized cube, ceramic sphere, and frosted-glass swatch plates"
+                  width={1200}
+                  height={900}
+                  fetchPriority="high"
+                  decoding="sync"
+                  className="studio-plate__img"
+                />
+                <div className="studio-plate__meta">
+                  <span>DESIGN / BRANDING</span>
+                  <span>IDENTITY SYSTEMS</span>
+                </div>
+              </div>
+            </InteractivePlate>
           </div>
         </div>
 
@@ -188,34 +205,62 @@ export function BrandingPage({
             isInView={services.isInView}
           />
 
-          <div className="seo-cards__grid">
+          <div className="flip-grid flip-grid--3">
             {BRANDING_SERVICES.map((card, idx) => (
-              <article
+              <div
                 key={card.key}
-                className={`seo-card reveal${services.isInView ? ' is-visible' : ''}`}
+                className={`reveal${services.isInView ? ' is-visible' : ''}`}
                 style={{ ['--reveal-delay' as string]: `${70 + idx * 55}ms` }}
               >
-                <div className="seo-card__top">
-                  <span className="seo-card__index tabular">
-                    {card.letter}. / 0{idx + 1}
-                  </span>
-                  <BrandingCardGlyph cardKey={card.key} />
-                </div>
-
-                <div>
-                  <h3 className="seo-card__title">{card.title}</h3>
-                  <p className="seo-card__desc">{card.description}</p>
-                </div>
-
-                <ul className="seo-card__list">
-                  {card.items.map((item) => (
-                    <li key={item} className="division__offering">
-                      <span className="division__offering-mark" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+                <FlipCard
+                  ariaLabel={`${card.letter}. ${card.title}`}
+                  frontHint="View deliverables"
+                  backHint="Return"
+                  front={
+                    <>
+                      <div className="flip-front__top">
+                        <span className="flip-front__num">
+                          {card.letter}. / 0{idx + 1}
+                        </span>
+                        <BrandingCardGlyph cardKey={card.key} />
+                      </div>
+                      <div className="flip-front__spacer" />
+                      <div>
+                        <h3 className="flip-front__title">{card.title}</h3>
+                        <p className="flip-front__desc">{card.description}</p>
+                      </div>
+                    </>
+                  }
+                  back={
+                    <>
+                      <div className="flip-back__head">
+                        <span className="flip-back__tag">
+                          {card.letter}. / Deliverables
+                        </span>
+                      </div>
+                      <h3 className="flip-back__title">{card.title}</h3>
+                      <ul className="flip-back__list">
+                        {card.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                      <a
+                        href="#contact"
+                        className="flip-back__cta"
+                        onClick={() =>
+                          onSelectService({
+                            ...BRANDING_SERVICE_ITEM,
+                            label: card.title,
+                          })
+                        }
+                      >
+                        <span>Discuss {card.title}</span>
+                        <ArrowUpRight />
+                      </a>
+                    </>
+                  }
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -254,7 +299,6 @@ export function BrandingPage({
 
       {/* 4. Our Creative Process */}
       <section
-        ref={process.ref}
         className="process"
         aria-labelledby="branding-process-heading"
       >
@@ -263,35 +307,10 @@ export function BrandingPage({
             id="branding-process-heading"
             eyebrow="Our Creative Process"
             heading="From initial brief to ready-to-use brand assets."
-            isInView={process.isInView}
+            lead="Select any stage to follow our creative workflow."
           />
 
-          <ol className={`process__timeline${process.isInView ? ' is-visible' : ''}`}>
-            <span className="process__rail" aria-hidden="true">
-              <span className="process__rail-fill" />
-            </span>
-
-            {BRANDING_PROCESS_STEPS.map((step, idx) => (
-              <li
-                key={step.number}
-                className={`process-step reveal${process.isInView ? ' is-visible' : ''}`}
-                style={{
-                  ['--reveal-delay' as string]: `${120 + idx * 85}ms`,
-                  ['--step-delay' as string]: `${120 + idx * 85}ms`,
-                }}
-              >
-                <div className="process-step__node-row" aria-hidden="true">
-                  <span className="process-step__node" />
-                </div>
-
-                <div>
-                  <span className="process-step__num">{step.number}</span>
-                  <h3 className="process-step__title">{step.title}</h3>
-                  <p className="process-step__note">{step.note}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <InteractiveTimeline steps={BRANDING_PROCESS_STEPS} label="Creative design stages" />
         </div>
       </section>
 

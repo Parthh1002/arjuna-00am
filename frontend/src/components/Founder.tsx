@@ -1,5 +1,6 @@
 import { BRAND } from '../data/brand';
 import { useInView } from '../hooks/useInView';
+import { InteractivePlate } from './InteractivePlate';
 import { PrimaryButton } from './PrimaryButton';
 import { SecondaryButton } from './SecondaryButton';
 
@@ -28,10 +29,12 @@ export function Founder({
       aria-labelledby="founder-heading"
     >
       <div className="container founder__grid">
-        <div
-          className={`founder-plate reveal${isInView ? ' is-visible' : ''}`}
-          aria-hidden="true"
-        >
+        <div className={`reveal${isInView ? ' is-visible' : ''}`}>
+          <InteractivePlate tilt={3.2} parallax={6}>
+            <div
+              className="founder-plate"
+              aria-hidden="true"
+            >
           <div className="founder-plate__top">
             <span>Monograph / 00</span>
             <span>{BRAND.name}</span>
@@ -89,6 +92,8 @@ export function Founder({
             </div>
             <span className="founder-plate__bar" />
           </div>
+            </div>
+          </InteractivePlate>
         </div>
 
         <div className="founder__content">

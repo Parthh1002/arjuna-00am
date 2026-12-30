@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import type { BrandingServiceCard } from '../data/brandingServices';
 
 /** Original studio specimen collage representing logo grids, typography, palettes, packaging, and social layouts. */
@@ -184,6 +185,23 @@ export function BrandingAudienceIcon({
  * Explicitly labelled as a conceptual demonstration, never presented as client work.
  */
 export function KoraIdentityShowcase() {
+  const [copiedHex, setCopiedHex] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!copiedHex) return;
+    const timer = window.setTimeout(() => setCopiedHex(null), 1600);
+    return () => window.clearTimeout(timer);
+  }, [copiedHex]);
+
+  const handleCopyHex = async (hex: string) => {
+    try {
+      await navigator.clipboard.writeText(hex);
+      setCopiedHex(hex);
+    } catch {
+      setCopiedHex(null);
+    }
+  };
+
   const palette = [
     { name: 'Obsidian', hex: '#1E1F1D', role: 'Primary Ink' },
     { name: 'Bone', hex: '#F2EFE9', role: 'Surface' },
@@ -251,15 +269,23 @@ export function KoraIdentityShowcase() {
 
         <div className="kora-swatches">
           {palette.map((c) => (
-            <div key={c.hex} className="kora-swatch">
+            <button
+              key={c.hex}
+              type="button"
+              className="kora-swatch__btn"
+              onClick={() => handleCopyHex(c.hex)}
+              aria-label={`Copy ${c.name} color hex ${c.hex}`}
+            >
               <span
                 className="kora-swatch__chip"
                 style={{ backgroundColor: c.hex }}
               />
               <span className="kora-swatch__name">{c.name}</span>
-              <span className="kora-swatch__hex tabular">{c.hex}</span>
+              <span className="kora-swatch__hex tabular">
+                {copiedHex === c.hex ? 'Copied!' : c.hex}
+              </span>
               <span className="kora-swatch__role">{c.role}</span>
-            </div>
+            </button>
           ))}
         </div>
       </article>

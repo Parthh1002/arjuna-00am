@@ -1,4 +1,5 @@
-import type { MouseEventHandler, ReactNode } from 'react';
+import type { MouseEventHandler, ReactNode, RefObject } from 'react';
+import { useMagnetic } from '../hooks/useInteractiveMotion';
 import { ArrowUpRight } from './Icons';
 
 interface PrimaryButtonProps {
@@ -12,6 +13,7 @@ interface PrimaryButtonProps {
   type?: 'button' | 'submit' | 'reset';
   ariaLabel?: string;
   tabIndex?: number;
+  magnetic?: boolean;
 }
 
 export function PrimaryButton({
@@ -25,14 +27,24 @@ export function PrimaryButton({
   type = 'button',
   ariaLabel,
   tabIndex,
+  magnetic = true,
 }: PrimaryButtonProps) {
+  const magneticRef = useMagnetic<HTMLElement>(magnetic ? 4.5 : 0);
   const variantClass = variant === 'light' ? 'btn--light' : 'btn--primary';
-  const classes = className ? `btn ${variantClass} ${className}` : `btn ${variantClass}`;
+  const classes = [
+    'btn',
+    variantClass,
+    magnetic ? 'btn--magnetic' : '',
+    className ?? '',
+  ]
+    .filter(Boolean)
+    .join(' ');
   const iconNode = icon === 'ne' ? <ArrowUpRight /> : null;
 
   if (href) {
     return (
       <a
+        ref={magneticRef as RefObject<HTMLAnchorElement>}
         href={href}
         className={classes}
         aria-label={ariaLabel}
@@ -41,7 +53,7 @@ export function PrimaryButton({
         rel={external ? 'noopener noreferrer' : undefined}
         onClick={onClick}
       >
-        {children}
+        <span className="btn__label">{children}</span>
         {iconNode}
       </a>
     );
@@ -49,13 +61,14 @@ export function PrimaryButton({
 
   return (
     <button
+      ref={magneticRef as RefObject<HTMLButtonElement>}
       type={type}
       className={classes}
       aria-label={ariaLabel}
       tabIndex={tabIndex}
       onClick={onClick}
     >
-      {children}
+      <span className="btn__label">{children}</span>
       {iconNode}
     </button>
   );
