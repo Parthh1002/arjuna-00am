@@ -177,8 +177,8 @@ export function Navbar({
             <NavbarBrandMark />
           </a>
 
-          <nav ref={navRef} className="nav__right" aria-label="Primary navigation">
-            <ul className="nav__links">
+          <nav ref={navRef} className="nav__center" aria-label="Primary navigation">
+            <ul className="nav__links nav__links--glass">
               {NAV_ITEMS.map((item) => {
                 if (item.id === 'services' || item.id === 'work') {
                   const menuKey = item.id;
@@ -271,16 +271,19 @@ export function Navbar({
                 );
               })}
             </ul>
+          </nav>
+
+          <div className="nav__actions">
             <PrimaryButton
               href="#contact"
-              className="nav__cta"
+              className="nav__cta nav__cta--pill"
               onClick={(event) =>
                 handleLinkClick(event as MouseEvent<HTMLAnchorElement>, '#contact')
               }
             >
               Start a Project
             </PrimaryButton>
-          </nav>
+          </div>
 
           <button
             ref={toggleRef}

@@ -1205,6 +1205,161 @@ a:focus-visible .nav-brand__sheen {
 }
 
 /* --------------------------------------------------------------------------
+   09. CENTERED DARK FROSTED-GLASS PILL NAVIGATION (LEFT LOGO UNTOUCHED)
+   -------------------------------------------------------------------------- */
+@media (min-width: 901px) {
+  .nav__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(16px, 2.2vw, 32px);
+  }
+
+  .brand-logo {
+    justify-self: start;
+  }
+
+  .nav__center {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav__actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.nav__links--glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 9999px;
+  background-color: rgba(18, 18, 20, 0.84);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 14px 36px -14px rgba(15, 15, 18, 0.42),
+    0 2px 8px -2px rgba(15, 15, 18, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    background-color var(--duration-base) var(--ease-out-expo),
+    box-shadow var(--duration-base) var(--ease-out-expo),
+    border-color var(--duration-base) var(--ease-out-expo);
+}
+
+.nav.is-scrolled .nav__links--glass {
+  background-color: rgba(15, 15, 17, 0.9);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 16px 40px -12px rgba(12, 12, 15, 0.5),
+    0 4px 12px -4px rgba(12, 12, 15, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.nav__links--glass .nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  font-size: 0.855rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: rgba(255, 255, 255, 0.74);
+  white-space: nowrap;
+  transition:
+    color 240ms ease,
+    background-color 280ms var(--ease-out-expo);
+}
+
+.nav__links--glass .nav__link::after {
+  display: none;
+}
+
+.nav__links--glass .nav__link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav__links--glass .nav__link.is-active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.nav__links--glass .nav__chevron {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.nav__links--glass .nav__link:hover .nav__chevron,
+.nav__links--glass .nav__link.is-active .nav__chevron,
+.nav__links--glass .nav__link-wrap.is-open .nav__chevron {
+  color: #ffffff;
+}
+
+/* Center dropdown panels cleanly under the glass pill items */
+.nav__links--glass .nav__dropdown {
+  top: calc(100% + 16px);
+  left: 50%;
+  border-radius: 14px;
+  transform: translate(-50%, 8px);
+  border-color: var(--border);
+  box-shadow: 0 28px 64px -18px rgba(15, 15, 18, 0.24), 0 4px 12px rgba(15, 15, 18, 0.05);
+}
+
+.nav__links--glass .nav__dropdown::before {
+  top: -18px;
+  height: 18px;
+}
+
+.nav__links--glass .nav__link-wrap.is-open .nav__dropdown {
+  transform: translate(-50%, 0);
+}
+
+.nav__links--glass .nav__dropdown-item {
+  border-radius: 10px;
+}
+
+/* Rounded pill CTA on the right harmonizing with the center glass pill */
+.nav__cta--pill {
+  border-radius: 9999px;
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 0.855rem;
+}
+
+/* Subtle responsive breathing on tighter laptops (901px..1140px) */
+@media (max-width: 1140px) and (min-width: 901px) {
+  .nav__links--glass {
+    gap: 2px;
+    padding: 5px 6px;
+  }
+
+  .nav__links--glass .nav__link {
+    padding: 8px 13px;
+    font-size: 0.815rem;
+  }
+
+  .nav__cta--pill {
+    padding: 0 16px;
+    font-size: 0.815rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav__center,
+  .nav__actions {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
    07. REDUCED MOTION ACCESSIBILITY
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
