@@ -70,12 +70,84 @@ export function Navbar({
   const toggleRef = useRef<HTMLButtonElement | null>(null);
   const firstLinkRef = useRef<HTMLAnchorElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
+  const ctaRef = useRef<HTMLDivElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
   const [openMenu, setOpenMenu] = useState<'services' | 'work' | null>(null);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [overDark, setOverDark] = useState({ nav: false, cta: false, toggle: false });
 
   const currentPath =
     typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') || '/' : '/';
+
+  useEffect(() => {
+    const isElementDark = (el: Element | null): boolean => {
+      if (!el) return false;
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return false;
+      const x = Math.min(Math.max(rect.left + rect.width / 2, 1), window.innerWidth - 1);
+      const y = Math.min(Math.max(rect.top + rect.height / 2, 1), window.innerHeight - 1);
+      const stack = document.elementsFromPoint(x, y);
+
+      for (const node of stack) {
+        if (
+          node.closest('.nav') ||
+          node.closest('.mobile-menu') ||
+          node.closest('.scroll-progress') ||
+          node.closest('.brand-loader') ||
+          node.closest('.brand-intro')
+        ) {
+          continue;
+        }
+        const bg = window.getComputedStyle(node).backgroundColor;
+        const match = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+        if (!match) continue;
+        const alpha = match[4] !== undefined ? Number(match[4]) : 1;
+        if (alpha < 0.5) continue;
+        const r = Number(match[1]);
+        const g = Number(match[2]);
+        const b = Number(match[3]);
+        const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+        return luminance < 0.45;
+      }
+
+      return false;
+    };
+
+    let rafId = 0;
+    const sample = () => {
+      rafId = 0;
+      if (isMenuOpen) {
+        setOverDark({ nav: false, cta: false, toggle: false });
+        return;
+      }
+      const next = {
+        nav: isElementDark(navRef.current),
+        cta: isElementDark(ctaRef.current),
+        toggle: isElementDark(toggleRef.current),
+      };
+      setOverDark((prev) =>
+        prev.nav === next.nav && prev.cta === next.cta && prev.toggle === next.toggle
+          ? prev
+          : next
+      );
+    };
+
+    const scheduleSample = () => {
+      if (rafId === 0) rafId = window.requestAnimationFrame(sample);
+    };
+
+    scheduleSample();
+    const routeTimer = window.setTimeout(scheduleSample, 120);
+    window.addEventListener('scroll', scheduleSample, { passive: true });
+    window.addEventListener('resize', scheduleSample, { passive: true });
+
+    return () => {
+      window.clearTimeout(routeTimer);
+      window.removeEventListener('scroll', scheduleSample);
+      window.removeEventListener('resize', scheduleSample);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+    };
+  }, [currentPath, isMenuOpen, isScrolled]);
 
   const clearCloseTimer = () => {
     if (closeTimerRef.current !== null) {
@@ -166,7 +238,9 @@ export function Navbar({
 
   return (
     <>
-      <header className={`nav${isScrolled || isMenuOpen ? ' is-scrolled' : ''}`}>
+      <header
+        className={`nav${isScrolled ? ' is-scrolled' : ''}${isMenuOpen ? ' is-menu-open' : ''}`}
+      >
         <div className="container nav__inner">
           <a
             href="/"
@@ -177,118 +251,131 @@ export function Navbar({
             <NavbarBrandMark />
           </a>
 
-          <nav ref={navRef} className="nav__center" aria-label="Primary navigation">
-            <ul className="nav__links nav__links--glass">
-              {NAV_ITEMS.map((item) => {
-                if (item.id === 'services' || item.id === 'work') {
-                  const menuKey = item.id;
-                  const isDropdownOpen = openMenu === menuKey;
-                  const isServices = menuKey === 'services';
+          <div className="nav__floating">
+            <div className="container nav__floating-inner">
+              <div className="nav__spacer" aria-hidden="true" />
 
-                  return (
-                    <li
-                      key={item.id}
-                      className={`nav__link-wrap${isDropdownOpen ? ' is-open' : ''}`}
-                      onMouseEnter={() => {
-                        clearCloseTimer();
-                        setOpenMenu(menuKey);
-                      }}
-                      onMouseLeave={scheduleClose}
-                    >
-                      <a
-                        href={item.href}
-                        className={`nav__link nav__link--has-menu${activeId === item.id ? ' is-active' : ''}`}
-                        aria-current={activeId === item.id ? 'page' : undefined}
-                        aria-haspopup="menu"
-                        aria-expanded={isDropdownOpen}
-                        onClick={(event) => handleLinkClick(event, item.href)}
-                        onKeyDown={(event) => {
-                          if (event.key === 'ArrowDown') {
-                            event.preventDefault();
+              <nav
+                ref={navRef}
+                className={`nav__center${overDark.nav ? ' is-over-dark' : ''}`}
+                aria-label="Primary navigation"
+              >
+                <ul className="nav__links nav__links--glass">
+                  {NAV_ITEMS.map((item) => {
+                    if (item.id === 'services' || item.id === 'work') {
+                      const menuKey = item.id;
+                      const isDropdownOpen = openMenu === menuKey;
+                      const isServices = menuKey === 'services';
+
+                      return (
+                        <li
+                          key={item.id}
+                          className={`nav__link-wrap${isDropdownOpen ? ' is-open' : ''}`}
+                          onMouseEnter={() => {
+                            clearCloseTimer();
                             setOpenMenu(menuKey);
-                          }
-                        }}
-                      >
-                        <span>{item.label}</span>
-                        <ChevronDownIcon className="nav__chevron" />
-                      </a>
+                          }}
+                          onMouseLeave={scheduleClose}
+                        >
+                          <a
+                            href={item.href}
+                            className={`nav__link nav__link--has-menu${activeId === item.id ? ' is-active' : ''}`}
+                            aria-current={activeId === item.id ? 'page' : undefined}
+                            aria-haspopup="menu"
+                            aria-expanded={isDropdownOpen}
+                            onClick={(event) => handleLinkClick(event, item.href)}
+                            onKeyDown={(event) => {
+                              if (event.key === 'ArrowDown') {
+                                event.preventDefault();
+                                setOpenMenu(menuKey);
+                              }
+                            }}
+                          >
+                            <span>{item.label}</span>
+                            <ChevronDownIcon className="nav__chevron" />
+                          </a>
 
-                      <div
-                        className={`nav__dropdown${isServices ? ' nav__dropdown--wide' : ''}`}
-                        role="menu"
-                        aria-label={isServices ? 'Services menu' : 'Work & capabilities menu'}
-                      >
-                        {isServices && (
-                          <div className="nav__dropdown-header">
-                            <span>ARJUNA 00AM Disciplines</span>
-                            <span>06 Pages</span>
+                          <div
+                            className={`nav__dropdown${isServices ? ' nav__dropdown--wide' : ''}`}
+                            role="menu"
+                            aria-label={isServices ? 'Services menu' : 'Work & capabilities menu'}
+                          >
+                            {isServices && (
+                              <div className="nav__dropdown-header">
+                                <span>ARJUNA 00AM Disciplines</span>
+                                <span>06 Pages</span>
+                              </div>
+                            )}
+
+                            {(isServices ? SERVICE_MENU_LINKS : WORK_MENU_LINKS).map((sub) => (
+                              <a
+                                key={sub.href}
+                                href={sub.href}
+                                role="menuitem"
+                                className={`nav__dropdown-item${currentPath === sub.href ? ' is-current' : ''}`}
+                                onClick={(event) => handleLinkClick(event, sub.href)}
+                              >
+                                <span className="nav__dropdown-text">
+                                  <span className="nav__dropdown-title">{sub.label}</span>
+                                  <span className="nav__dropdown-desc">{sub.desc}</span>
+                                </span>
+                                <ArrowUpRight className="nav__dropdown-arrow" />
+                              </a>
+                            ))}
+
+                            {isServices && (
+                              <a
+                                href="/capabilities"
+                                role="menuitem"
+                                className="nav__dropdown-footer"
+                                onClick={(event) => handleLinkClick(event, '/capabilities')}
+                              >
+                                <span>Explore Capabilities &amp; Creative Approach</span>
+                                <ArrowUpRight />
+                              </a>
+                            )}
                           </div>
-                        )}
+                        </li>
+                      );
+                    }
 
-                        {(isServices ? SERVICE_MENU_LINKS : WORK_MENU_LINKS).map((sub) => (
-                          <a
-                            key={sub.href}
-                            href={sub.href}
-                            role="menuitem"
-                            className={`nav__dropdown-item${currentPath === sub.href ? ' is-current' : ''}`}
-                            onClick={(event) => handleLinkClick(event, sub.href)}
-                          >
-                            <span className="nav__dropdown-text">
-                              <span className="nav__dropdown-title">{sub.label}</span>
-                              <span className="nav__dropdown-desc">{sub.desc}</span>
-                            </span>
-                            <ArrowUpRight className="nav__dropdown-arrow" />
-                          </a>
-                        ))}
+                    return (
+                      <li key={item.id}>
+                        <a
+                          href={item.href}
+                          className={`nav__link${activeId === item.id ? ' is-active' : ''}`}
+                          aria-current={activeId === item.id ? 'page' : undefined}
+                          onClick={(event) => handleLinkClick(event, item.href)}
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
 
-                        {isServices && (
-                          <a
-                            href="/capabilities"
-                            role="menuitem"
-                            className="nav__dropdown-footer"
-                            onClick={(event) => handleLinkClick(event, '/capabilities')}
-                          >
-                            <span>Explore Capabilities &amp; Creative Approach</span>
-                            <ArrowUpRight />
-                          </a>
-                        )}
-                      </div>
-                    </li>
-                  );
-                }
-
-                return (
-                  <li key={item.id}>
-                    <a
-                      href={item.href}
-                      className={`nav__link${activeId === item.id ? ' is-active' : ''}`}
-                      aria-current={activeId === item.id ? 'page' : undefined}
-                      onClick={(event) => handleLinkClick(event, item.href)}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-
-          <div className="nav__actions">
-            <PrimaryButton
-              href="#contact"
-              className="nav__cta nav__cta--pill"
-              onClick={(event) =>
-                handleLinkClick(event as MouseEvent<HTMLAnchorElement>, '#contact')
-              }
-            >
-              Start a Project
-            </PrimaryButton>
+              <div
+                ref={ctaRef}
+                className={`nav__actions${overDark.cta ? ' is-over-dark' : ''}`}
+              >
+                <PrimaryButton
+                  href="#contact"
+                  className="nav__cta nav__cta--pill"
+                  onClick={(event) =>
+                    handleLinkClick(event as MouseEvent<HTMLAnchorElement>, '#contact')
+                  }
+                >
+                  Start a Project
+                </PrimaryButton>
+              </div>
+            </div>
           </div>
 
           <button
             ref={toggleRef}
             type="button"
-            className="nav__toggle"
+            className={`nav__toggle${overDark.toggle ? ' is-over-dark' : ''}`}
             aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation-drawer"

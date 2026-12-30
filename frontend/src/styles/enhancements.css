@@ -271,25 +271,6 @@
 /* --------------------------------------------------------------------------
    04. ENHANCED NAVBAR, SCROLL REFINEMENT & DROPDOWN MENUS
    -------------------------------------------------------------------------- */
-.nav {
-  transition:
-    background-color var(--duration-base) var(--ease-out-quint),
-    border-color var(--duration-base) var(--ease-out-quint),
-    box-shadow var(--duration-base) var(--ease-out-expo);
-}
-
-.nav.is-scrolled {
-  box-shadow: var(--shadow-nav);
-}
-
-.nav__inner {
-  transition: height 360ms var(--ease-out-expo);
-}
-
-.nav.is-scrolled .nav__inner {
-  height: calc(var(--nav-height) - 8px);
-}
-
 .nav__link-wrap {
   position: relative;
   display: inline-flex;
