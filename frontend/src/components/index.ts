@@ -11,6 +11,7 @@ export { Footer, PremiumFooter } from './Footer';
 export { InteractivePlate } from './InteractivePlate';
 export { InteractiveTimeline } from './InteractiveTimeline';
 export { Navbar } from './Navbar';
+export { NavbarBrandMark } from './NavbarBrandMark';
 export { PageTransition } from './PageTransition';
 export { PrimaryButton } from './PrimaryButton';
 export { RevealAnimation } from './RevealAnimation';

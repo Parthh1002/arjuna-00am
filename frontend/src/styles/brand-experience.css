@@ -940,6 +940,271 @@ a:focus-visible .animated-logo__rule {
 }
 
 /* --------------------------------------------------------------------------
+   08. BOLD ANIMATED HORIZONTAL NAVBAR BRAND LOCKUP
+   -------------------------------------------------------------------------- */
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 4px;
+  background-color: #ffffff;
+  user-select: none;
+}
+
+.nav-brand__symbol-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  background-color: #ffffff;
+  overflow: hidden;
+  transition: transform 420ms var(--ease-out-expo);
+  animation: navSymbolEnter 700ms var(--ease-out-expo) both;
+}
+
+.nav-brand__symbol {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: navSymbolBreath 5.2s ease-in-out 1s infinite;
+  transition: transform 420ms var(--ease-out-expo);
+}
+
+.nav-brand__sheen {
+  position: absolute;
+  inset: -15% -60%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.85) 50%,
+    transparent 62%
+  );
+  transform: translateX(-120%);
+  animation: navLogoSheen 5.5s var(--ease-out-expo) 1.4s infinite;
+}
+
+.nav-brand__dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  animation: nodePulse 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.nav-brand__divider {
+  width: 1px;
+  height: 34px;
+  background-color: var(--border-strong);
+  transform-origin: top center;
+  animation: navDividerDraw 620ms var(--ease-out-expo) 180ms both;
+  transition:
+    background-color 320ms ease,
+    transform 360ms var(--ease-out-expo);
+  flex-shrink: 0;
+}
+
+.nav-brand__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding-bottom: 4px;
+  animation: navTextEnter 740ms var(--ease-out-expo) 140ms both;
+}
+
+.nav-brand__wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.nav-brand__arjuna {
+  font-weight: 700;
+  color: var(--ink);
+  transition: color 260ms ease;
+}
+
+.nav-brand__zero {
+  font-weight: 500;
+  color: #6f6f6f;
+  transition:
+    color 300ms ease,
+    transform 360ms var(--ease-out-expo);
+}
+
+.nav-brand__tagline {
+  font-family: var(--font-sans);
+  font-size: 0.56rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.21em;
+  text-transform: uppercase;
+  color: #6b6b68;
+  white-space: nowrap;
+  transition:
+    color 300ms ease,
+    letter-spacing 420ms var(--ease-out-expo);
+}
+
+.nav-brand__underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--ink) 0%, var(--accent) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition:
+    transform 380ms var(--ease-out-expo),
+    opacity 220ms ease;
+}
+
+/* Hover choreography */
+a:hover .nav-brand__symbol-box,
+a:focus-visible .nav-brand__symbol-box {
+  transform: scale(1.07);
+}
+
+a:hover .nav-brand__divider,
+a:focus-visible .nav-brand__divider {
+  background-color: var(--accent);
+  transform: scaleY(1.12);
+}
+
+a:hover .nav-brand__zero,
+a:focus-visible .nav-brand__zero {
+  color: var(--accent);
+  transform: translateX(1.5px);
+}
+
+a:hover .nav-brand__tagline,
+a:focus-visible .nav-brand__tagline {
+  color: var(--ink);
+  letter-spacing: 0.24em;
+}
+
+a:hover .nav-brand__underline,
+a:focus-visible .nav-brand__underline {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+a:hover .nav-brand__sheen,
+a:focus-visible .nav-brand__sheen {
+  animation: navSheenOnce 680ms var(--ease-out-expo) both;
+}
+
+@keyframes navSymbolEnter {
+  from { opacity: 0; transform: scale(0.88) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes navDividerDraw {
+  from { opacity: 0; transform: scaleY(0); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes navTextEnter {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes navSymbolBreath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+@keyframes navLogoSheen {
+  0%, 72% { transform: translateX(-120%); opacity: 0; }
+  80% { opacity: 1; }
+  94% { opacity: 1; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+
+@keyframes navSheenOnce {
+  0% { transform: translateX(-120%); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+
+@media (max-width: 900px) {
+  .nav-brand {
+    gap: 11px;
+  }
+
+  .nav-brand__symbol-box {
+    width: 46px;
+    height: 46px;
+  }
+
+  .nav-brand__wordmark {
+    font-size: 1.12rem;
+  }
+
+  .nav-brand__divider {
+    height: 30px;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav-brand {
+    gap: 10px;
+  }
+
+  .nav-brand__symbol-box {
+    width: 42px;
+    height: 42px;
+  }
+
+  .nav-brand__wordmark {
+    font-size: 1rem;
+    gap: 5px;
+  }
+
+  .nav-brand__tagline {
+    font-size: 0.49rem;
+    letter-spacing: 0.16em;
+  }
+
+  .nav-brand__divider {
+    height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-brand__symbol-box,
+  .nav-brand__symbol,
+  .nav-brand__sheen,
+  .nav-brand__dot,
+  .nav-brand__divider,
+  .nav-brand__text {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .nav-brand__sheen {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
    07. REDUCED MOTION ACCESSIBILITY
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {

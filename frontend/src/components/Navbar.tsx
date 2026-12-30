@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { BRAND, NAV_ITEMS } from '../data/brand';
-import { AnimatedLogo } from './AnimatedLogo';
+import { NavbarBrandMark } from './NavbarBrandMark';
 import { ArrowUpRight, ChevronDownIcon } from './Icons';
 import { PrimaryButton } from './PrimaryButton';
 
@@ -174,7 +174,7 @@ export function Navbar({
             aria-label="ARJUNA 00AM — Home"
             onClick={(event) => handleLinkClick(event, '/')}
           >
-            <AnimatedLogo variant="navbar" priority />
+            <NavbarBrandMark />
           </a>
 
           <nav ref={navRef} className="nav__right" aria-label="Primary navigation">
